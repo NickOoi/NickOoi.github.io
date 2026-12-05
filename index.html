@@ -99,6 +99,8 @@
   /* “x.x 已上线”：金色标签扫一道光、整条一呼一吸地发光 */
   .news { display: inline-flex; align-items: center; gap: 12px; margin: 14px 0 0; padding: 7px 18px 7px 7px; border-radius: 999px; background: rgba(10, 16, 48, 0.74); border: 1px solid rgba(255, 207, 110, 0.6); box-shadow: 0 0 24px rgba(255, 180, 80, 0.35); font-size: 15px; color: var(--ink); animation: glow 2.4s ease-in-out infinite; }
   .hero-body .news { margin: 0 0 16px; }
+  /* 12-05 圣诞周一句（6.8.3）：跟在 6.8.3 横幅下面，不加光效 */
+  .xmas-note { margin: 12px 0 0; max-width: 760px; padding: 7px 14px; border-radius: 12px; background: rgba(10, 16, 48, 0.66); border: 1px solid var(--line); font-size: 15px; line-height: 1.5; color: var(--ink); }
   .news b { flex: none; font-size: 14px; font-weight: 900; color: var(--lamp-ink); background: linear-gradient(110deg, #ffd879 20%, #fff6d6 40%, #ffb84a 60%); background-size: 220% 100%; border-radius: 999px; padding: 4px 12px; letter-spacing: 0.06em; animation: shine 2.6s linear infinite; }
   .hero .cta .btn-gold { animation: pulse 2.2s ease-in-out infinite; }
   @keyframes push { from { transform: scale(1); } to { transform: scale(1.07) translate(-1%, 0.5%); } }
@@ -249,6 +251,7 @@
        插画句提到版本横幅正下方（news -2、art-note -1）；属性标签拆开（chips 变 display: contents），
        只把 .chip-key「免费下载 · 含广告 · 可选内购（含随机道具）」留在下载按钮上方，其余三个排到安装提示后面，免得把按钮挤出首屏。只改手机排法，1280 宽不变 */
     .hero-body .news { order: -2; margin-bottom: 6px; }
+    .hero-body .xmas-note { order: 2; margin: 14px 0 0; font-size: 14px; } /* 12-05：手机上也放最后，上面的排法不变 */
     .hero-body .art-note { order: -1; margin: 0 0 12px; }
     .hero-body .chips { display: contents; }
     .hero-body .chips li { order: 1; margin-top: 8px; }
@@ -457,7 +460,7 @@
       <!-- 首屏横幅（11-22 阿灯，6.8.1 / versionCode 61 上线）：主推宣传方向 A「只亮一圈」的标语（= 宣传图 A 上的字）+ 61 号里真有的设置面板（照 Play 6.8 版本说明 v7.1 第 3 条）。
            激励视频不写：线上 switch/ads.json rewardedEnabled 是关的，玩家现在看不到入口。11-24 热更新的内容（实验期间）不对外写。
            写到祈愿仍按小规 M-1 / M-2：同时写「随机」和「在哪看概率」，不写概率数字和抽数 -->
-      <p class="news"><b data-i18n="hero.newsTag">6.8.1 已上线</b><span data-i18n="hero.news">黑暗很大，灯只要一盏。小镇顶栏新增设置（齿轮）：音乐、音效分开开关，能看隐私政策、联系客服、删除本机数据。华丽祈愿是随机获得，每一档的机会和保底规则都写在「<a href="wish-odds.html">概率公示</a>」里，抽之前就能看到。</span></p>
+      <p class="news"><b data-i18n="hero.newsTag">6.8.3 已上线</b><span data-i18n="hero.news">黑暗很大，灯只要一盏。小镇顶栏新增设置（齿轮）：音乐、音效分开开关，能看隐私政策、联系客服、删除本机数据。华丽祈愿是随机获得，每一档的机会和保底规则都写在「<a href="wish-odds.html">概率公示</a>」里，抽之前就能看到。</span></p>
       <!-- 11-16 小智定 A：首屏横幅里已有的「概率公示」/「Odds page」做成链接到官网概率公示页，不加新字（英文在 EN['hero.news']） -->
       <h1 data-i18n="hero.h1">开着小飞机守住海边灯塔，打退每晚从海上来的影怪，把镇上的灯一盏盏点回来。</h1>
       <ul class="chips">
@@ -475,6 +478,9 @@
       </div>
       <!-- 首屏背景 assets/hero.jpg 是 v59 宣传插画（不是实机画面），合规 M-6 要求标出来 -->
       <p class="art-note" data-i18n="hero.artNote">首屏背景为宣传插画</p>
+      <!-- 12-05 圣诞周（6.8.3 热更新；放在首屏最后，免得把「含广告 · 可选内购」和下载按钮挤出首屏；总管派，业主「推完，记得更新首页」）：字只用 Codex 定稿 6.8.3 更新说明第 1 条原句（游戏里 lines.zh.js / lines.en.js versionNotes['6.8.3'][0]），
+           不写概率、不写抽奖；英文在 EN['hero.xmas']。横幅里 6.8.1 那段话（设置面板 + 祈愿）照旧不动 -->
+      <p class="xmas-note" data-i18n="hero.xmas">为圣诞活动换上新画面：活动周为 12 月 21～27 日，圣诞装扮于 12 月 24～25 日登场。</p>
     </div>
     </div>
   </div>
@@ -754,9 +760,10 @@
     'nav.install': 'Install', // 手机上顶栏放得下
     'nav.privacy': 'Privacy',
     'hero.logoAlt': 'The Last Lamp',
-    'hero.newsTag': '6.8.1 OUT NOW',
+    'hero.newsTag': '6.8.3 OUT NOW',
     // 11-22：同中文横幅（宣传图 A 标语 + Play 6.8 版本说明 v7.1 英文第 3 条原句）；祈愿仍保留小规 E-1 必须的「random」和「概率在哪看」；不比旧句长（英文 390 首屏要放得下下载按钮）
     'hero.news': 'The dark is vast. One lamp is enough. New Settings (town gear): music and sound switches, privacy policy, contact us, delete local data. Spectacular Wishes are random; odds and the guarantee rule are on the <a href="wish-odds.html">Odds page</a>.',
+    'hero.xmas': 'New artwork for the Christmas event, December 21–27. Christmas decorations appear on December 24–25.', // 12-05：Codex 定稿 6.8.3 英文第 1 条原句
     'hero.h1': 'Fly a little biplane, guard the seaside lighthouse from the shadows that come every night, and relight the town one lamp at a time.',
     'hero.chip1': 'Android 8.0 or later',
     'hero.chip2': 'Free to download · Contains ads · Optional in-app purchases (includes random items)',
