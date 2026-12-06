@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>最后一盏灯 · 森澜岛游戏</title>
-<meta name="description" content="《最后一盏灯》6.8.1 已上线：黑暗很大，灯只要一盏。小镇新增设置面板。开着小飞机守住海边灯塔，打退每晚从海上来的影怪，把镇上的灯一盏盏点回来。Google Play 免费下载。">
+<meta name="description" content="《最后一盏灯》6.8.3 已上线：黑暗很大，灯只要一盏。小镇新增设置面板。开着小飞机守住海边灯塔，打退每晚从海上来的影怪，把镇上的灯一盏盏点回来。Google Play 免费下载。">
 <meta name="theme-color" content="#0a1030">
-<meta property="og:title" content="最后一盏灯 6.8.1 · The Last Lamp">
-<meta property="og:description" content="6.8.1 已上线：黑暗很大，灯只要一盏。开着小飞机守住海边灯塔。">
+<meta property="og:title" content="最后一盏灯 6.8.3 · The Last Lamp">
+<meta property="og:description" content="6.8.3 已上线：黑暗很大，灯只要一盏。开着小飞机守住海边灯塔。">
 <!-- 分享预览图（11-22 阿灯）：6.8 宣传图 A「只亮一圈」中文横图 docs/last-lamp-play/promo-6.8/out/lastlamp-68-A-onering-landscape-1200x675-zh.png 转 JPG；用新文件名，避开社交平台对旧 og.jpg 的缓存 -->
 <meta property="og:image" content="https://nickooi.github.io/assets/og-681.jpg">
 <meta property="og:image:width" content="1200">
@@ -80,6 +80,8 @@
   .lang-switch button[aria-pressed="true"] { color: var(--lamp-ink); background: linear-gradient(180deg, #ffe09a, var(--lamp-2)); font-weight: 700; }
   .lang-switch button:focus-visible { outline: 2px solid var(--lamp); outline-offset: 1px; }
 
+  /* 12-06 圣诞期（业主定，挂到 12-27）：assets/hero.jpg、hero-sm.jpg 换成新画的圣诞横版插画（雪夜灯塔小镇、九位村民戴圣诞帽跟小飞机飞、远处雪橇），
+     平时那两张挪在 assets/_平时/，12-27 后照 docs/last-lamp-handoff.md「官网撤圣诞」换回；首屏小雪见 .xmas-snow 和页尾 xmas-snow-js。下面这段是平时那张图的说明 */
   /* 首屏（画师 v59 的手绘水彩“队友来了”：九位村民坐自己的飞行器围着小飞机、阿禾在击掌，左边灯塔。用户要“不要 AI 感觉”，所以不叠雨丝 / 闪电，只留慢慢推近的镜头）；早期版本的雨 / 闪电样式留着没用；
      标志压在左上角的夜空上，“x.x 已上线”横幅、文字和按钮在下面、压住画面底边一点——不挡飞机和首领。
      画面换图：assets/hero.jpg（横版，电脑）、assets/hero-sm.jpg（竖版裁切，手机）；闪电的位置在 .flash 的径向渐变里（对准画里那道闪电） */
@@ -91,6 +93,22 @@
   .hero-art::after { content: ""; position: absolute; inset: 0; background:
     linear-gradient(180deg, rgba(10, 16, 48, 0.4) 0%, rgba(10, 16, 48, 0) 24%, rgba(10, 16, 48, 0) 58%, rgba(10, 16, 48, 0.78) 84%, var(--ground) 100%),
     linear-gradient(90deg, rgba(10, 16, 48, 0.5) 0%, rgba(10, 16, 48, 0) 30%); }
+  /* 12-06 圣诞小雪：用游戏里画好的雪花图 assets/xmas/snow_00～03.png（不画圆点）；稀、慢；在文字和按钮下面（.hero-body / .hero-top 是 z-index 2），不接点击；
+     下半截渐隐（遮罩），不在横幅、标语、按钮背后飘；减少动态效果时不下。片数、速度在页尾 xmas-snow-js */
+  .hero-art .xmas-snow { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 82%); mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 82%); }
+  .hero-art .xmas-snow img { position: absolute; top: -40px; pointer-events: none; user-select: none; will-change: transform; animation: xmas-fall linear infinite; }
+  @keyframes xmas-fall { from { transform: translate3d(0, 0, 0) rotate(0deg); } to { transform: translate3d(var(--sway, 0px), var(--fall, 720px), 0) rotate(var(--rot, 180deg)); } }
+  @media (prefers-reduced-motion: reduce) { .hero-art .xmas-snow { display: none; } }
+  /* 12-06 圣诞图左上角是热气球（亮橙），标志压在上面发花：圣诞期在标志背后多压一团暗色（只是遮罩，不改图）。撤圣诞时去掉 hero-art 上的 xmas 类即可 */
+  .hero-art.xmas::after { background:
+    radial-gradient(ellipse 30% 34% at 27% 16%, rgba(8, 12, 36, 0.62), rgba(8, 12, 36, 0.25) 60%, transparent 100%),
+    linear-gradient(180deg, rgba(10, 16, 48, 0.4) 0%, rgba(10, 16, 48, 0) 24%, rgba(10, 16, 48, 0) 58%, rgba(10, 16, 48, 0.78) 84%, var(--ground) 100%),
+    linear-gradient(90deg, rgba(10, 16, 48, 0.5) 0%, rgba(10, 16, 48, 0) 30%); }
+  @media (max-width: 560px) { .hero-art.xmas::after { background:
+    radial-gradient(ellipse 62% 30% at 34% 20%, rgba(8, 12, 36, 0.6), rgba(8, 12, 36, 0.22) 60%, transparent 100%),
+    linear-gradient(180deg, rgba(10, 16, 48, 0.4) 0%, rgba(10, 16, 48, 0) 24%, rgba(10, 16, 48, 0) 58%, rgba(10, 16, 48, 0.78) 84%, var(--ground) 100%),
+    linear-gradient(90deg, rgba(10, 16, 48, 0.5) 0%, rgba(10, 16, 48, 0) 30%); } }
   .hero-top { position: absolute; inset: 0 0 auto 0; z-index: 2; }
   .hero-top .wrap { padding-block: 26px 0; }
   .hero-body { position: relative; z-index: 2; margin-top: -150px; }
@@ -449,7 +467,7 @@
 <main id="top">
   <div class="hero">
     <!-- 11-16 特效：fx-sweep 灯塔光带、fx-halo 鼠标柔光、fx-sparks 火星粒子（页尾 fx-js 画），都只是装饰 -->
-    <div class="hero-art" aria-hidden="true"><div class="bg"></div><div class="fx-sweep"></div><div class="fx-halo"></div><canvas class="fx-sparks"></canvas></div>
+    <div class="hero-art xmas" aria-hidden="true"><div class="bg"></div><div class="xmas-snow"></div><div class="fx-sweep"></div><div class="fx-halo"></div><canvas class="fx-sparks"></canvas></div>
     <div class="hero-top">
       <div class="wrap">
         <img class="logo" src="assets/logo.png" alt="最后一盏灯" data-i18n-alt="hero.logoAlt" width="700" height="170">
@@ -476,7 +494,7 @@
         </a>
         <!-- 11-22 老板选 A（官网只讲 Google Play）：首屏第 2 个按钮（原「安装包暂停提供」）和下面那句提示（hero.hint）中英一起删；要恢复从官网仓库 git 历史取回 -->
       </div>
-      <!-- 首屏背景 assets/hero.jpg 是 v59 宣传插画（不是实机画面），合规 M-6 要求标出来 -->
+      <!-- 首屏背景 assets/hero.jpg 是宣传插画（不是实机画面），合规 M-6 要求标出来。12-06～12-27 换成圣诞新画的插画，也是插画，这句照用；平时是 v59 那张 -->
       <p class="art-note" data-i18n="hero.artNote">首屏背景为宣传插画</p>
       <!-- 12-05 圣诞周（6.8.3 热更新；放在首屏最后，免得把「含广告 · 可选内购」和下载按钮挤出首屏；总管派，业主「推完，记得更新首页」）：字只用 Codex 定稿 6.8.3 更新说明第 1 条原句（游戏里 lines.zh.js / lines.en.js versionNotes['6.8.3'][0]），
            不写概率、不写抽奖；英文在 EN['hero.xmas']。横幅里 6.8.1 那段话（设置面板 + 祈愿）照旧不动 -->
@@ -753,7 +771,7 @@
   // 11-22 老板选 A（官网只讲 Google Play）：安装包卡删了，原来给英文版本信息用的版本常量一起删（只有 dl.meta 用它）
   var EN = {
     'meta.title': 'The Last Lamp · 森澜岛游戏',
-    'meta.desc': 'The Last Lamp 6.8.1 is out: the dark is vast, one lamp is enough. New Settings in town. Fly a little biplane to guard the seaside lighthouse from the shadows that come every night. Free on Google Play.',
+    'meta.desc': 'The Last Lamp 6.8.3 is out: the dark is vast, one lamp is enough. New Settings in town. Fly a little biplane to guard the seaside lighthouse from the shadows that come every night. Free on Google Play.',
     'nav.label': 'Page navigation',
     'nav.game': 'Game',
     'nav.download': 'Download',
@@ -930,6 +948,36 @@
     })
   })
   if (pick() === 'en') apply('en')
+</script>
+<script id="xmas-snow-js">
+  // 12-06 圣诞小雪（业主定，挂到 12-27）。撤：把 XMAS_SNOW 改成 false（或删掉这段 + .xmas-snow 那个 div 和样式），再把 assets/_平时/ 的两张图换回 assets/。
+  // 只在首屏（.hero-art 里）；电脑 22 片、手机 10 片；每片落一趟 18～30 秒；系统开了“减少动态效果”就不下。
+  ;(function () {
+    var XMAS_SNOW = true
+    var box = document.querySelector('.hero-art .xmas-snow')
+    if (!XMAS_SNOW || !box) return
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    var small = Math.min(window.innerWidth || 9999, (window.screen && screen.width) || 9999) <= 560 // 手机：按屏幕宽或窗口宽，取小的
+    var N = small ? 10 : 22
+    function fall () { box.style.setProperty('--fall', (box.clientHeight + 80) + 'px') }
+    fall(); window.addEventListener('resize', fall, { passive: true })
+    for (var i = 0; i < N; i++) {
+      var near = i % 5 === 0 // 每 5 片有 1 片大一点、近一点
+      var size = Math.round(near ? 15 + Math.random() * 6 : 7 + Math.random() * 6)
+      var dur = (near ? 18 : 22) + Math.random() * 8
+      var im = document.createElement('img')
+      im.src = 'assets/xmas/snow_0' + (i % 4) + '.png'
+      im.alt = ''
+      im.width = im.height = size
+      im.style.left = (Math.random() * 100).toFixed(1) + '%'
+      im.style.opacity = (near ? 0.85 : 0.5 + Math.random() * 0.3).toFixed(2)
+      im.style.animationDuration = dur.toFixed(1) + 's'
+      im.style.animationDelay = (-Math.random() * dur).toFixed(1) + 's' // 一开始就散在画面里，不是一起从顶上落
+      im.style.setProperty('--sway', Math.round(Math.random() * 70 - 35) + 'px')
+      im.style.setProperty('--rot', Math.round((Math.random() < 0.5 ? -1 : 1) * (90 + Math.random() * 180)) + 'deg')
+      box.appendChild(im)
+    }
+  })()
 </script>
 <script id="fx-js">
   // ===== 11-16 特效改版（见 head 里的说明）：进度条、滚动进场、卡片光斑、首屏柔光和火星粒子。只动样式类和装饰层，不碰文字 / 链接 =====
