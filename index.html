@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>最后一盏灯 · 森澜岛游戏</title>
-<meta name="description" content="《最后一盏灯》6.8.4 已上线：黑暗很大，灯只要一盏。小镇新增设置面板。开着小飞机守住海边灯塔，打退每晚从海上来的影怪，把镇上的灯一盏盏点回来。Google Play 免费下载。">
+<meta name="description" content="《最后一盏灯》6.8.5 已上线：黑暗很大，灯只要一盏。小镇新增设置面板。开着小飞机守住海边灯塔，打退每晚从海上来的影怪，把镇上的灯一盏盏点回来。Google Play 免费下载。">
 <meta name="theme-color" content="#0a1030">
-<meta property="og:title" content="最后一盏灯 6.8.4 · The Last Lamp">
-<meta property="og:description" content="6.8.4 已上线：黑暗很大，灯只要一盏。开着小飞机守住海边灯塔。">
+<meta property="og:title" content="最后一盏灯 6.8.5 · The Last Lamp">
+<meta property="og:description" content="6.8.5 已上线：黑暗很大，灯只要一盏。开着小飞机守住海边灯塔。">
 <!-- 分享预览图（11-22 阿灯）：6.8 宣传图 A「只亮一圈」中文横图 docs/last-lamp-play/promo-6.8/out/lastlamp-68-A-onering-landscape-1200x675-zh.png 转 JPG；用新文件名，避开社交平台对旧 og.jpg 的缓存 -->
 <meta property="og:image" content="https://nickooi.github.io/assets/og-681.jpg">
 <meta property="og:image:width" content="1200">
@@ -477,10 +477,10 @@
       <!-- 首屏横幅（11-22 阿灯，6.8.1 / versionCode 61 上线）：主推宣传方向 A「只亮一圈」的标语（= 宣传图 A 上的字）+ 61 号里真有的设置面板（照 Play 6.8 版本说明 v7.1 第 3 条）。
            激励视频不写：线上 switch/ads.json rewardedEnabled 是关的，玩家现在看不到入口。11-24 热更新的内容（实验期间）不对外写。
            写到祈愿仍按小规 M-1 / M-2：同时写「随机」和「在哪看概率」，不写概率数字和抽数。
-           12-06 圣诞期（6.8.4，总管派）：角标改 6.8.4，后面那句换成圣诞周游戏里真有的内容（照 config.js EVENTS.xmas / FEST_WEEK.xmas / DRESS_UP / GIFTS.xmasStocking 和 lines 对过）：
+           12-06 圣诞期（6.8.4，总管派；12-06 夜 6.8.5 热更新上线后角标、meta 跟着改 6.8.5，后面那句和首屏图不变）：角标改 6.8.4，后面那句换成圣诞周游戏里真有的内容（照 config.js EVENTS.xmas / FEST_WEEK.xmas / DRESS_UP / GIFTS.xmasStocking 和 lines 对过）：
            平安夜守灯 12-21～27、雪夜铃三件免费拿齐（圣诞袜机身 + 登录日历第 7 天机枪 + 雪绒商店子弹）、24/25 全镇换装、12-25 圣诞袜。不写灯愿券 / 祈愿 / 付费；
            这句不提祈愿了，所以也不用带概率链接（概率公示链接在祈愿卡、问答和页脚都还在）。12-27 撤圣诞时换回上面 6.8.1 那句（git log 里有原文） -->
-      <p class="news"><b data-i18n="hero.newsTag">6.8.4 已上线</b><span data-i18n="hero.news">圣诞周 12 月 21～27 日：限时关卡「平安夜守灯」，限定皮肤「雪夜铃」三件都能免费拿齐；24、25 日小镇换上圣诞装扮，圣诞节当天上线还能领圣诞袜（雪夜铃机身）。</span></p>
+      <p class="news"><b data-i18n="hero.newsTag">6.8.5 已上线</b><span data-i18n="hero.news">圣诞周 12 月 21～27 日：限时关卡「平安夜守灯」，限定皮肤「雪夜铃」三件都能免费拿齐；24、25 日小镇换上圣诞装扮，圣诞节当天上线还能领圣诞袜（雪夜铃机身）。</span></p>
       <!-- 11-16 小智定 A：首屏横幅里已有的「概率公示」/「Odds page」做成链接到官网概率公示页，不加新字（英文在 EN['hero.news']） -->
       <h1 data-i18n="hero.h1">开着小飞机守住海边灯塔，打退每晚从海上来的影怪，把镇上的灯一盏盏点回来。</h1>
       <ul class="chips">
@@ -770,14 +770,14 @@
   // 11-22 老板选 A（官网只讲 Google Play）：安装包卡删了，原来给英文版本信息用的版本常量一起删（只有 dl.meta 用它）
   var EN = {
     'meta.title': 'The Last Lamp · 森澜岛游戏',
-    'meta.desc': 'The Last Lamp 6.8.4 is out: the dark is vast, one lamp is enough. New Settings in town. Fly a little biplane to guard the seaside lighthouse from the shadows that come every night. Free on Google Play.',
+    'meta.desc': 'The Last Lamp 6.8.5 is out: the dark is vast, one lamp is enough. New Settings in town. Fly a little biplane to guard the seaside lighthouse from the shadows that come every night. Free on Google Play.',
     'nav.label': 'Page navigation',
     'nav.game': 'Game',
     'nav.download': 'Download',
     'nav.install': 'Install', // 手机上顶栏放得下
     'nav.privacy': 'Privacy',
     'hero.logoAlt': 'The Last Lamp',
-    'hero.newsTag': '6.8.4 OUT NOW',
+    'hero.newsTag': '6.8.5 OUT NOW',
     // 11-22：同中文横幅（宣传图 A 标语 + Play 6.8 版本说明 v7.1 英文第 3 条原句）；祈愿仍保留小规 E-1 必须的「random」和「概率在哪看」；不比旧句长（英文 390 首屏要放得下下载按钮）
     'hero.news': 'Christmas Week, Dec 21–27: the limited stage Christmas Eve Watch, and all three pieces of the limited Snowbell skin free to collect. On Dec 24–25 the town dresses up for Christmas, and on Christmas Day you can claim a Stocking with the Snowbell plane body.',
     'hero.h1': 'Fly a little biplane, guard the seaside lighthouse from the shadows that come every night, and relight the town one lamp at a time.',
