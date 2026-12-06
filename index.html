@@ -118,8 +118,6 @@
   /* “x.x 已上线”：金色标签扫一道光、整条一呼一吸地发光 */
   .news { display: inline-flex; align-items: center; gap: 12px; margin: 14px 0 0; padding: 7px 18px 7px 7px; border-radius: 999px; background: rgba(10, 16, 48, 0.74); border: 1px solid rgba(255, 207, 110, 0.6); box-shadow: 0 0 24px rgba(255, 180, 80, 0.35); font-size: 15px; color: var(--ink); animation: glow 2.4s ease-in-out infinite; }
   .hero-body .news { margin: 0 0 16px; }
-  /* 12-05 圣诞周一句（6.8.3）：放在首屏最后（插画说明下面），不加光效 */
-  .xmas-note { margin: 12px 0 0; max-width: 760px; padding: 7px 14px; border-radius: 12px; background: rgba(10, 16, 48, 0.66); border: 1px solid var(--line); font-size: 15px; line-height: 1.5; color: var(--ink); }
   .news b { flex: none; font-size: 14px; font-weight: 900; color: var(--lamp-ink); background: linear-gradient(110deg, #ffd879 20%, #fff6d6 40%, #ffb84a 60%); background-size: 220% 100%; border-radius: 999px; padding: 4px 12px; letter-spacing: 0.06em; animation: shine 2.6s linear infinite; }
   .hero .cta .btn-gold { animation: pulse 2.2s ease-in-out infinite; }
   @keyframes push { from { transform: scale(1); } to { transform: scale(1.07) translate(-1%, 0.5%); } }
@@ -270,7 +268,6 @@
        插画句提到版本横幅正下方（news -2、art-note -1）；属性标签拆开（chips 变 display: contents），
        只把 .chip-key「免费下载 · 含广告 · 可选内购（含随机道具）」留在下载按钮上方，其余三个排到安装提示后面，免得把按钮挤出首屏。只改手机排法，1280 宽不变 */
     .hero-body .news { order: -2; margin-bottom: 6px; }
-    .hero-body .xmas-note { order: 2; margin: 14px 0 0; font-size: 14px; } /* 12-05：手机上也放最后，上面的排法不变 */
     .hero-body .art-note { order: -1; margin: 0 0 12px; }
     .hero-body .chips { display: contents; }
     .hero-body .chips li { order: 1; margin-top: 8px; }
@@ -399,7 +396,8 @@
   section::before { content: ""; position: absolute; top: 0; left: 50%; width: min(960px, 88%); height: 1px; pointer-events: none;
     background: linear-gradient(90deg, transparent, rgba(255, 207, 110, 0.85), transparent); box-shadow: 0 0 18px rgba(255, 207, 110, 0.6);
     transform: translateX(-50%) scaleX(1); }
-  section::after { content: ""; position: absolute; top: 40px; left: 50%; width: min(900px, 120vw); height: 320px; transform: translateX(-50%); pointer-events: none; z-index: -1;
+  /* 12-06 修：光晕原来宽 min(900px, 120vw)，手机上比屏幕宽 20%，居中后往右多出 39px，把整页撑到 429 宽（手机浏览器会把整页缩小）。改成不超出自己的区块（100%），光是渐变淡出的，看起来几乎一样 */
+  section::after { content: ""; position: absolute; top: 40px; left: 50%; width: min(900px, 100%); height: 320px; transform: translateX(-50%); pointer-events: none; z-index: -1;
     background: radial-gradient(closest-side, rgba(255, 190, 90, 0.10), transparent); }
   #install::after { background: radial-gradient(closest-side, rgba(79, 227, 193, 0.08), transparent); }
   main { position: relative; z-index: 0; }
@@ -500,9 +498,6 @@
       </div>
       <!-- 首屏背景 assets/hero.jpg 是宣传插画（不是实机画面），合规 M-6 要求标出来。12-06～12-27 换成圣诞新画的插画，也是插画，这句照用；平时是 v59 那张 -->
       <p class="art-note" data-i18n="hero.artNote">首屏背景为宣传插画</p>
-      <!-- 12-05 圣诞周（6.8.3 热更新；放在首屏最后，免得把「含广告 · 可选内购」和下载按钮挤出首屏；总管派，业主「推完，记得更新首页」）：字只用 Codex 定稿 6.8.3 更新说明第 1 条原句（游戏里 lines.zh.js / lines.en.js versionNotes['6.8.3'][0]），
-           不写概率、不写抽奖；英文在 EN['hero.xmas']。横幅里 6.8.1 那段话（设置面板 + 祈愿）照旧不动 -->
-      <p class="xmas-note" data-i18n="hero.xmas">为圣诞活动换上新画面：活动周为 12 月 21～27 日，圣诞装扮于 12 月 24～25 日登场。</p>
     </div>
     </div>
   </div>
@@ -785,7 +780,6 @@
     'hero.newsTag': '6.8.4 OUT NOW',
     // 11-22：同中文横幅（宣传图 A 标语 + Play 6.8 版本说明 v7.1 英文第 3 条原句）；祈愿仍保留小规 E-1 必须的「random」和「概率在哪看」；不比旧句长（英文 390 首屏要放得下下载按钮）
     'hero.news': 'Christmas Week, Dec 21–27: the limited stage Christmas Eve Watch, and all three pieces of the limited Snowbell skin free to collect. On Dec 24–25 the town dresses up for Christmas, and on Christmas Day you can claim a Stocking with the Snowbell plane body.',
-    'hero.xmas': 'New artwork for the Christmas event, December 21–27. Christmas decorations appear on December 24–25.', // 12-05：Codex 定稿 6.8.3 英文第 1 条原句
     'hero.h1': 'Fly a little biplane, guard the seaside lighthouse from the shadows that come every night, and relight the town one lamp at a time.',
     'hero.chip1': 'Android 8.0 or later',
     'hero.chip2': 'Free to download · Contains ads · Optional in-app purchases (includes random items)',
