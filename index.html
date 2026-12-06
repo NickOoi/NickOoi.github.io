@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>最后一盏灯 · 森澜岛游戏</title>
-<meta name="description" content="《最后一盏灯》6.8.3 已上线：黑暗很大，灯只要一盏。小镇新增设置面板。开着小飞机守住海边灯塔，打退每晚从海上来的影怪，把镇上的灯一盏盏点回来。Google Play 免费下载。">
+<meta name="description" content="《最后一盏灯》6.8.4 已上线：黑暗很大，灯只要一盏。小镇新增设置面板。开着小飞机守住海边灯塔，打退每晚从海上来的影怪，把镇上的灯一盏盏点回来。Google Play 免费下载。">
 <meta name="theme-color" content="#0a1030">
-<meta property="og:title" content="最后一盏灯 6.8.3 · The Last Lamp">
-<meta property="og:description" content="6.8.3 已上线：黑暗很大，灯只要一盏。开着小飞机守住海边灯塔。">
+<meta property="og:title" content="最后一盏灯 6.8.4 · The Last Lamp">
+<meta property="og:description" content="6.8.4 已上线：黑暗很大，灯只要一盏。开着小飞机守住海边灯塔。">
 <!-- 分享预览图（11-22 阿灯）：6.8 宣传图 A「只亮一圈」中文横图 docs/last-lamp-play/promo-6.8/out/lastlamp-68-A-onering-landscape-1200x675-zh.png 转 JPG；用新文件名，避开社交平台对旧 og.jpg 的缓存 -->
 <meta property="og:image" content="https://nickooi.github.io/assets/og-681.jpg">
 <meta property="og:image:width" content="1200">
@@ -80,14 +80,15 @@
   .lang-switch button[aria-pressed="true"] { color: var(--lamp-ink); background: linear-gradient(180deg, #ffe09a, var(--lamp-2)); font-weight: 700; }
   .lang-switch button:focus-visible { outline: 2px solid var(--lamp); outline-offset: 1px; }
 
-  /* 12-06 圣诞期（业主定，挂到 12-27）：assets/hero.jpg、hero-sm.jpg 换成新画的圣诞横版插画（雪夜灯塔小镇、九位村民戴圣诞帽跟小飞机飞、远处雪橇），
-     平时那两张挪在 assets/_平时/，12-27 后照 docs/last-lamp-handoff.md「官网撤圣诞」换回；首屏小雪见 .xmas-snow 和页尾 xmas-snow-js。下面这段是平时那张图的说明 */
+  /* 12-06 圣诞期（业主定，挂到 12-27）：首屏用 assets/hero-xmas-1206.jpg、hero-sm-xmas-1206.jpg（新画的圣诞横版插画（雪夜灯塔小镇、九位村民戴圣诞帽跟小飞机飞、远处雪橇），
+     ）。换图一律换文件名（Pages 给图片缓存 10 分钟，同名换图老访客会继续看到旧图）。
+     平时那两张放在 assets/normal/hero.jpg、hero-sm.jpg（页面不引用；原来放 _平时/，下划线开头的文件夹 Pages 不发布），12-27 后照 docs/last-lamp-handoff.md「官网撤圣诞」把下面两处 url 改回 assets/normal/…；首屏小雪见 .xmas-snow 和页尾 xmas-snow-js。下面这段是平时那张图的说明 */
   /* 首屏（画师 v59 的手绘水彩“队友来了”：九位村民坐自己的飞行器围着小飞机、阿禾在击掌，左边灯塔。用户要“不要 AI 感觉”，所以不叠雨丝 / 闪电，只留慢慢推近的镜头）；早期版本的雨 / 闪电样式留着没用；
      标志压在左上角的夜空上，“x.x 已上线”横幅、文字和按钮在下面、压住画面底边一点——不挡飞机和首领。
      画面换图：assets/hero.jpg（横版，电脑）、assets/hero-sm.jpg（竖版裁切，手机）；闪电的位置在 .flash 的径向渐变里（对准画里那道闪电） */
   .hero { position: relative; overflow: hidden; background: var(--ground); }
   .hero-art { position: relative; height: clamp(440px, 50vw, 76vh); overflow: hidden; }
-  .hero-art .bg { position: absolute; inset: 0; background: #070b22 url("assets/hero.jpg") center 42% / cover no-repeat; transform-origin: 40% 45%; animation: push 26s ease-in-out infinite alternate; }
+  .hero-art .bg { position: absolute; inset: 0; background: #070b22 url("assets/hero-xmas-1206.jpg") center 42% / cover no-repeat; transform-origin: 40% 45%; animation: push 26s ease-in-out infinite alternate; }
   .hero-art .rain { position: absolute; inset: -40px; background: repeating-linear-gradient(104deg, transparent 0 14px, rgba(205, 222, 255, 0.16) 14px 15px, transparent 15px 41px); background-size: 160px 160px; animation: rain 0.55s linear infinite; mix-blend-mode: screen; opacity: 0.55; }
   .hero-art .flash { position: absolute; inset: 0; background: radial-gradient(ellipse 55% 60% at 56% 6%, rgba(200, 216, 255, 0.9), rgba(110, 140, 255, 0.28) 38%, transparent 70%); mix-blend-mode: screen; opacity: 0; animation: flash 7.5s infinite; }
   .hero-art::after { content: ""; position: absolute; inset: 0; background:
@@ -275,7 +276,7 @@
     .hero-body .chips li { order: 1; margin-top: 8px; }
     .hero-body .chips li.chip-key { order: 0; margin-top: 12px; }
     .hero .cta { width: 100%; margin-top: 12px; }
-    .hero-art .bg { background-image: url("assets/hero-sm.jpg"); background-position: 50% 30%; }
+    .hero-art .bg { background-image: url("assets/hero-sm-xmas-1206.jpg"); background-position: 50% 30%; }
     .hero-art .flash { background: radial-gradient(ellipse 70% 50% at 82% 4%, rgba(200, 216, 255, 0.9), rgba(110, 140, 255, 0.28) 38%, transparent 70%); }
     .hero-top .wrap { padding-block: 18px 0; }
     .hero .logo { width: 62vw; } /* 手机上标志小一点，别压到飞机的上翼 */
@@ -477,8 +478,11 @@
     <div class="wrap">
       <!-- 首屏横幅（11-22 阿灯，6.8.1 / versionCode 61 上线）：主推宣传方向 A「只亮一圈」的标语（= 宣传图 A 上的字）+ 61 号里真有的设置面板（照 Play 6.8 版本说明 v7.1 第 3 条）。
            激励视频不写：线上 switch/ads.json rewardedEnabled 是关的，玩家现在看不到入口。11-24 热更新的内容（实验期间）不对外写。
-           写到祈愿仍按小规 M-1 / M-2：同时写「随机」和「在哪看概率」，不写概率数字和抽数 -->
-      <p class="news"><b data-i18n="hero.newsTag">6.8.3 已上线</b><span data-i18n="hero.news">黑暗很大，灯只要一盏。小镇顶栏新增设置（齿轮）：音乐、音效分开开关，能看隐私政策、联系客服、删除本机数据。华丽祈愿是随机获得，每一档的机会和保底规则都写在「<a href="wish-odds.html">概率公示</a>」里，抽之前就能看到。</span></p>
+           写到祈愿仍按小规 M-1 / M-2：同时写「随机」和「在哪看概率」，不写概率数字和抽数。
+           12-06 圣诞期（6.8.4，总管派）：角标改 6.8.4，后面那句换成圣诞周游戏里真有的内容（照 config.js EVENTS.xmas / FEST_WEEK.xmas / DRESS_UP / GIFTS.xmasStocking 和 lines 对过）：
+           平安夜守灯 12-21～27、雪夜铃三件免费拿齐（圣诞袜机身 + 登录日历第 7 天机枪 + 雪绒商店子弹）、24/25 全镇换装、12-25 圣诞袜。不写灯愿券 / 祈愿 / 付费；
+           这句不提祈愿了，所以也不用带概率链接（概率公示链接在祈愿卡、问答和页脚都还在）。12-27 撤圣诞时换回上面 6.8.1 那句（git log 里有原文） -->
+      <p class="news"><b data-i18n="hero.newsTag">6.8.4 已上线</b><span data-i18n="hero.news">圣诞周 12 月 21～27 日：限时关卡「平安夜守灯」，限定皮肤「雪夜铃」三件都能免费拿齐；24、25 日小镇换上圣诞装扮，圣诞节当天上线还能领圣诞袜（雪夜铃机身）。</span></p>
       <!-- 11-16 小智定 A：首屏横幅里已有的「概率公示」/「Odds page」做成链接到官网概率公示页，不加新字（英文在 EN['hero.news']） -->
       <h1 data-i18n="hero.h1">开着小飞机守住海边灯塔，打退每晚从海上来的影怪，把镇上的灯一盏盏点回来。</h1>
       <ul class="chips">
@@ -771,16 +775,16 @@
   // 11-22 老板选 A（官网只讲 Google Play）：安装包卡删了，原来给英文版本信息用的版本常量一起删（只有 dl.meta 用它）
   var EN = {
     'meta.title': 'The Last Lamp · 森澜岛游戏',
-    'meta.desc': 'The Last Lamp 6.8.3 is out: the dark is vast, one lamp is enough. New Settings in town. Fly a little biplane to guard the seaside lighthouse from the shadows that come every night. Free on Google Play.',
+    'meta.desc': 'The Last Lamp 6.8.4 is out: the dark is vast, one lamp is enough. New Settings in town. Fly a little biplane to guard the seaside lighthouse from the shadows that come every night. Free on Google Play.',
     'nav.label': 'Page navigation',
     'nav.game': 'Game',
     'nav.download': 'Download',
     'nav.install': 'Install', // 手机上顶栏放得下
     'nav.privacy': 'Privacy',
     'hero.logoAlt': 'The Last Lamp',
-    'hero.newsTag': '6.8.3 OUT NOW',
+    'hero.newsTag': '6.8.4 OUT NOW',
     // 11-22：同中文横幅（宣传图 A 标语 + Play 6.8 版本说明 v7.1 英文第 3 条原句）；祈愿仍保留小规 E-1 必须的「random」和「概率在哪看」；不比旧句长（英文 390 首屏要放得下下载按钮）
-    'hero.news': 'The dark is vast. One lamp is enough. New Settings (town gear): music and sound switches, privacy policy, contact us, delete local data. Spectacular Wishes are random; odds and the guarantee rule are on the <a href="wish-odds.html">Odds page</a>.',
+    'hero.news': 'Christmas Week, Dec 21–27: the limited stage Christmas Eve Watch, and all three pieces of the limited Snowbell skin free to collect. On Dec 24–25 the town dresses up for Christmas, and on Christmas Day you can claim a Stocking with the Snowbell plane body.',
     'hero.xmas': 'New artwork for the Christmas event, December 21–27. Christmas decorations appear on December 24–25.', // 12-05：Codex 定稿 6.8.3 英文第 1 条原句
     'hero.h1': 'Fly a little biplane, guard the seaside lighthouse from the shadows that come every night, and relight the town one lamp at a time.',
     'hero.chip1': 'Android 8.0 or later',
@@ -950,7 +954,7 @@
   if (pick() === 'en') apply('en')
 </script>
 <script id="xmas-snow-js">
-  // 12-06 圣诞小雪（业主定，挂到 12-27）。撤：把 XMAS_SNOW 改成 false（或删掉这段 + .xmas-snow 那个 div 和样式），再把 assets/_平时/ 的两张图换回 assets/。
+  // 12-06 圣诞小雪（业主定，挂到 12-27）。撤：把 XMAS_SNOW 改成 false（或删掉这段 + .xmas-snow 那个 div 和样式），再把 .hero-art .bg 的两处 url 改成 assets/normal/hero.jpg、hero-sm.jpg。
   // 只在首屏（.hero-art 里）；电脑 22 片、手机 10 片；每片落一趟 18～30 秒；系统开了“减少动态效果”就不下。
   ;(function () {
     var XMAS_SNOW = true
