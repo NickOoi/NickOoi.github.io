@@ -258,7 +258,6 @@
   <p class="big reveal"><span class="l-zh">用心造世界，让快乐生生不息。</span><span class="l-en">Worlds made with care, joy that never runs out.</span></p>
   <p class="reveal"><span class="l-zh">森澜岛游戏是独立小游戏开发者。</span><span class="l-en">Senlan Island Games is an independent game studio.</span></p>
   <div class="social reveal">
-    <a class="go" id="fb-share" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fnickooi.github.io%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.4v3.2h2.8V22z"/></svg><span class="l-zh">分享到 Facebook</span><span class="l-en">Share on Facebook</span></a>
     <a class="go" id="fb-page" href="https://www.facebook.com/profile.php?id=61594973020853" data-page="https://www.facebook.com/profile.php?id=61594973020853" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.4v3.2h2.8V22z"/></svg><span class="l-zh">关注我们的专页</span><span class="l-en">Follow our Page</span></a>
   </div>
 </section>
@@ -334,7 +333,6 @@
 /* 分享按钮：小窗打开 Facebook 的分享页（不加载 Facebook 的程序）；专页网址填在 #fb-page 的 data-page 里，没填就不显示。 */
 (function () {
   var s = document.getElementById("fb-share"), p = document.getElementById("fb-page");
-  if (s) s.addEventListener("click", function (e) { var w = window.open(s.href, "fbshare", "width=620,height=540,noopener"); if (w) e.preventDefault(); });
   if (p && p.getAttribute("data-page")) { p.href = p.getAttribute("data-page"); p.hidden = false; }
 })();
 </script>
