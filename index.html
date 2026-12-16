@@ -1,1186 +1,344 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>最后一盏灯 · 森澜岛游戏</title>
-<meta name="description" content="《最后一盏灯》6.9.0 已上线：命中火花、灯塔光束换上新画面，新增「减弱动态效果」。开着小飞机守住海边灯塔，打退每晚从海上来的影怪，把镇上的灯一盏盏点回来。Google Play 免费下载。">
-<meta name="theme-color" content="#0a1030">
-<meta property="og:title" content="最后一盏灯 6.9.0 · The Last Lamp">
-<meta property="og:description" content="6.9.0 已上线：命中火花、灯塔光束换上新画面。开着小飞机守住海边灯塔。">
-<!-- 分享预览图（11-22 阿灯）：6.8 宣传图 A「只亮一圈」中文横图 docs/last-lamp-play/promo-6.8/out/lastlamp-68-A-onering-landscape-1200x675-zh.png 转 JPG；用新文件名，避开社交平台对旧 og.jpg 的缓存 -->
-<meta property="og:image" content="https://nickooi.github.io/assets/og-690.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="628">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>森澜岛游戏 · Senlan Island Games</title>
+<link rel="canonical" href="https://nickooi.github.io/">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="assets/brand/favicon-64.png">
-<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-<!--
-  森澜岛游戏官网（GitHub Pages，仓库 NickOoi/NickOoi.github.io）。
-  下载只走 Google Play（11-22 老板选 A）：官网安装包卡、版本信息和校验码已删；download/ 下的旧安装包 6.6.0 / 6.7.0 也已删（11-22 老板选 A「删掉」）。要恢复从 git 历史取回。
-  app-ads.txt 给 AdMob 用，别删。
-  标题用的字体（马善政毛笔楷书、思源宋体 Noto Serif SC、英文的 Cinzel，都是 SIL OFL 开源字体）在 assets/fonts/，只含本页标题用到的字；改了中文标题文字要重新生成子集（见 assets/fonts/README.txt）。
-  中文 / English（2026-10-09 起）：中文写在网页里（不开脚本、搜索引擎看到的都是中文）；英文在页尾脚本的 EN 对照表里，
-  元素上的 data-i18n="键" 换文字、data-i18n-alt / data-i18n-label 换图片说明 / 无障碍标签、data-en-src 换成英文界面的截图。
-  用哪种：地址带 ?lang=en / ?lang=zh → 访客在顶栏点过的（localStorage site.lang）→ 浏览器语言（zh 开头中文，其他英文）。
-  加一段新文字：网页里写中文、加 data-i18n="新键"，再在 EN 里加同名的英文。
--->
+<meta property="og:url" content="https://nickooi.github.io/">
+<meta property="og:title" content="森澜岛游戏 · Senlan Island Games">
+<meta property="og:description" content="用心造世界，让快乐生生不息。Worlds made with care, joy that never runs out.">
+<meta property="og:image" content="https://nickooi.github.io/og.jpg">
+<meta name="description" content="森澜岛游戏：用心造世界，让快乐生生不息。Senlan Island Games, an independent game studio.">
+<script>
+(function () {
+  var q = /[?&]lang=(zh|en)/.exec(location.search), saved = null;
+  try { saved = localStorage.getItem('senlan_lang'); } catch (e) {}
+  var lang = q ? q[1] : (saved === 'zh' || saved === 'en') ? saved : (/^zh/i.test(navigator.language || '') ? 'zh' : 'en');
+  document.documentElement.setAttribute('data-lang', lang);
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+})();
+</script>
 <style>
-  /* 标题字体：自托管的子集（国内打不开 Google 字体服务），没加载出来就用下面的系统字体 */
-  @font-face { font-family: "LL Brush"; src: url("assets/fonts/mashanzheng-sub.woff2") format("woff2"); font-display: swap; }
-  @font-face { font-family: "LL Song"; src: url("assets/fonts/notoserifsc-600-sub.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-  @font-face { font-family: "LL Cinzel"; src: url("assets/fonts/cinzel-700-sub.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
   :root {
-    color-scheme: dark;
-    --ground: #0a1030;
-    --ground-2: #0e1640;
-    --panel: #131c47;
-    --panel-2: #1a2558;
-    --line: rgba(170, 186, 255, 0.18);
-    --ink: #f1f2ff;
-    --dim: #aeb5dd;
-    --faint: #7f88b8;
-    --lamp: #ffcf6e;
-    --lamp-2: #f0a640;
-    --lamp-ink: #3a2208;
-    --teal: #4fe3c1;
-    --serif: "LL Song", "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
-    --brush: "LL Brush", "LL Song", "STKaiti", "KaiTi", "Kaiti SC", serif;
-    --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", system-ui, sans-serif;
-    --wrap: 1120px;
+    --night: #0a1434; --deep: #071028; --ink: #eef1ff; --soft: #b9c3e6; --gold: #f1d9a0; --gold-2: #c9a45a; --line: rgba(241,217,160,.28);
+    --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+    --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
   }
-  /* 英文：标题换 Cinzel（和游戏标题字里的 THE LAST LAMP 同一类罗马大写体），正文用西文字体打头（中文字体里的引号是全角的） */
-  html[lang="en"] {
-    --serif: "LL Cinzel", Georgia, "Times New Roman", serif;
-    --brush: "LL Cinzel", Georgia, "Times New Roman", serif;
-    --sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  }
-  html[lang="en"] h2 { letter-spacing: 0.02em; font-weight: 700; }
-  html[lang="en"] .hero h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: 0.01em; }
-  html[lang="en"] .kicker { letter-spacing: 0.16em; }
-  html[lang="en"] .feature h3, html[lang="en"] .dl h3, html[lang="en"] .step h3 { letter-spacing: 0.02em; }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-  body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.75 var(--sans); -webkit-text-size-adjust: 100%; }
-  img { max-width: 100%; display: block; }
-  a { color: var(--lamp); }
-  .wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: 20px; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--deep); color: var(--ink); font: 16px/1.8 var(--sans); overflow-x: hidden; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
 
   /* 顶栏 */
-  .nav { position: sticky; top: 0; z-index: 10; background: rgba(10, 16, 48, 0.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
-  .nav .wrap { display: flex; align-items: center; gap: 20px; height: 60px; }
-  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: "LL Brush", "LL Song", "STKaiti", "KaiTi", serif; font-size: 24px; letter-spacing: 0.08em; white-space: nowrap; }
-  .brand img { width: 38px; height: 38px; border-radius: 50%; }
-  .nav nav { margin-left: auto; display: flex; gap: 4px; overflow-x: auto; }
-  .nav nav a { color: var(--dim); text-decoration: none; font-size: 15px; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
-  .nav nav a:hover, .nav nav a:focus-visible { color: var(--ink); background: rgba(255, 255, 255, 0.06); outline: none; }
-  /* 语言切换：和游戏开始画面左下角那颗一样的样子 */
-  .lang-switch { flex: none; display: flex; padding: 3px; border-radius: 999px; background: rgba(10, 16, 44, 0.7); border: 1px solid var(--line); }
-  .lang-switch button { font: 600 14px/1 "Segoe UI", "Microsoft YaHei", sans-serif; color: var(--dim); background: none; border: 0; padding: 7px 11px; border-radius: 999px; cursor: pointer; }
-  .lang-switch button[aria-pressed="true"] { color: var(--lamp-ink); background: linear-gradient(180deg, #ffe09a, var(--lamp-2)); font-weight: 700; }
-  .lang-switch button:focus-visible { outline: 2px solid var(--lamp); outline-offset: 1px; }
+  .nav { position: fixed; z-index: 20; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: .9rem 4vw; transition: background .3s; }
+  .nav.solid { background: rgba(7,16,40,.86); }
+  .nav .brand { font: 600 1.05rem/1 var(--serif); letter-spacing: .18em; color: var(--gold); text-decoration: none; }
+  .nav ul { display: flex; align-items: center; gap: 1.6rem; margin: 0; padding: 0; list-style: none; }
+  .nav li a { font-size: .9rem; letter-spacing: .12em; text-decoration: none; color: var(--ink); opacity: .86; }
+  .nav li a:hover { opacity: 1; color: var(--gold); }
 
-  /* 12-06 圣诞期（业主定，挂到 12-27）：首屏用 assets/hero-xmas-1206.jpg、hero-sm-xmas-1206.jpg（新画的圣诞横版插画（雪夜灯塔小镇、九位村民戴圣诞帽跟小飞机飞、远处雪橇），
-     ）。换图一律换文件名（Pages 给图片缓存 10 分钟，同名换图老访客会继续看到旧图）。
-     平时那两张放在 assets/normal/hero.jpg、hero-sm.jpg（页面不引用；原来放 _平时/，下划线开头的文件夹 Pages 不发布），12-27 后照 docs/last-lamp-handoff.md「官网撤圣诞」把下面两处 url 改回 assets/normal/…；首屏小雪见 .xmas-snow 和页尾 xmas-snow-js。下面这段是平时那张图的说明 */
-  /* 首屏（画师 v59 的手绘水彩“队友来了”：九位村民坐自己的飞行器围着小飞机、阿禾在击掌，左边灯塔。用户要“不要 AI 感觉”，所以不叠雨丝 / 闪电，只留慢慢推近的镜头）；早期版本的雨 / 闪电样式留着没用；
-     标志压在左上角的夜空上，“x.x 已上线”横幅、文字和按钮在下面、压住画面底边一点——不挡飞机和首领。
-     画面换图：assets/hero.jpg（横版，电脑）、assets/hero-sm.jpg（竖版裁切，手机）；闪电的位置在 .flash 的径向渐变里（对准画里那道闪电） */
-  .hero { position: relative; overflow: hidden; background: var(--ground); }
-  .hero-art { position: relative; height: clamp(440px, 50vw, 76vh); overflow: hidden; }
-  .hero-art .bg { position: absolute; inset: 0; background: #070b22 url("assets/hero-xmas-1206.jpg") center 42% / cover no-repeat; transform-origin: 40% 45%; animation: push 26s ease-in-out infinite alternate; }
-  .hero-art .rain { position: absolute; inset: -40px; background: repeating-linear-gradient(104deg, transparent 0 14px, rgba(205, 222, 255, 0.16) 14px 15px, transparent 15px 41px); background-size: 160px 160px; animation: rain 0.55s linear infinite; mix-blend-mode: screen; opacity: 0.55; }
-  .hero-art .flash { position: absolute; inset: 0; background: radial-gradient(ellipse 55% 60% at 56% 6%, rgba(200, 216, 255, 0.9), rgba(110, 140, 255, 0.28) 38%, transparent 70%); mix-blend-mode: screen; opacity: 0; animation: flash 7.5s infinite; }
-  .hero-art::after { content: ""; position: absolute; inset: 0; background:
-    linear-gradient(180deg, rgba(10, 16, 48, 0.4) 0%, rgba(10, 16, 48, 0) 24%, rgba(10, 16, 48, 0) 58%, rgba(10, 16, 48, 0.78) 84%, var(--ground) 100%),
-    linear-gradient(90deg, rgba(10, 16, 48, 0.5) 0%, rgba(10, 16, 48, 0) 30%); }
-  /* 12-06 圣诞小雪：用游戏里画好的雪花图 assets/xmas/snow_00～03.png（不画圆点）；稀、慢；在文字和按钮下面（.hero-body / .hero-top 是 z-index 2），不接点击；
-     下半截渐隐（遮罩），不在横幅、标语、按钮背后飘；减少动态效果时不下。片数、速度在页尾 xmas-snow-js */
-  .hero-art .xmas-snow { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 82%); mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 82%); }
-  .hero-art .xmas-snow img { position: absolute; top: -40px; pointer-events: none; user-select: none; will-change: transform; animation: xmas-fall linear infinite; }
-  @keyframes xmas-fall { from { transform: translate3d(0, 0, 0) rotate(0deg); } to { transform: translate3d(var(--sway, 0px), var(--fall, 720px), 0) rotate(var(--rot, 180deg)); } }
-  @media (prefers-reduced-motion: reduce) { .hero-art .xmas-snow { display: none; } }
-  /* 12-06 圣诞图左上角是热气球（亮橙），标志压在上面发花：圣诞期在标志背后多压一团暗色（只是遮罩，不改图）。撤圣诞时去掉 hero-art 上的 xmas 类即可 */
-  .hero-art.xmas::after { background:
-    radial-gradient(ellipse 30% 34% at 27% 16%, rgba(8, 12, 36, 0.62), rgba(8, 12, 36, 0.25) 60%, transparent 100%),
-    linear-gradient(180deg, rgba(10, 16, 48, 0.4) 0%, rgba(10, 16, 48, 0) 24%, rgba(10, 16, 48, 0) 58%, rgba(10, 16, 48, 0.78) 84%, var(--ground) 100%),
-    linear-gradient(90deg, rgba(10, 16, 48, 0.5) 0%, rgba(10, 16, 48, 0) 30%); }
-  @media (max-width: 560px) { .hero-art.xmas::after { background:
-    radial-gradient(ellipse 62% 30% at 34% 20%, rgba(8, 12, 36, 0.6), rgba(8, 12, 36, 0.22) 60%, transparent 100%),
-    linear-gradient(180deg, rgba(10, 16, 48, 0.4) 0%, rgba(10, 16, 48, 0) 24%, rgba(10, 16, 48, 0) 58%, rgba(10, 16, 48, 0.78) 84%, var(--ground) 100%),
-    linear-gradient(90deg, rgba(10, 16, 48, 0.5) 0%, rgba(10, 16, 48, 0) 30%); } }
-  .hero-top { position: absolute; inset: 0 0 auto 0; z-index: 2; }
-  .hero-top .wrap { padding-block: 26px 0; }
-  .hero-body { position: relative; z-index: 2; margin-top: -150px; }
-  .hero-body .wrap { padding-block: 0 56px; }
-  .hero .logo { width: min(400px, 70vw); filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.7)); margin-left: -8px; }
-  /* “x.x 已上线”：金色标签扫一道光、整条一呼一吸地发光 */
-  .news { display: inline-flex; align-items: center; gap: 12px; margin: 14px 0 0; padding: 7px 18px 7px 7px; border-radius: 999px; background: rgba(10, 16, 48, 0.74); border: 1px solid rgba(255, 207, 110, 0.6); box-shadow: 0 0 24px rgba(255, 180, 80, 0.35); font-size: 15px; color: var(--ink); animation: glow 2.4s ease-in-out infinite; }
-  .hero-body .news { margin: 0 0 16px; }
-  .news b { flex: none; font-size: 14px; font-weight: 900; color: var(--lamp-ink); background: linear-gradient(110deg, #ffd879 20%, #fff6d6 40%, #ffb84a 60%); background-size: 220% 100%; border-radius: 999px; padding: 4px 12px; letter-spacing: 0.06em; animation: shine 2.6s linear infinite; }
-  .hero .cta .btn-gold { animation: pulse 2.2s ease-in-out infinite; }
-  @keyframes push { from { transform: scale(1); } to { transform: scale(1.07) translate(-1%, 0.5%); } }
-  @keyframes rain { to { background-position: -46px 160px; } }
-  @keyframes flash { 0%, 86%, 100% { opacity: 0; } 87% { opacity: 0.95; } 88% { opacity: 0.15; } 89.5% { opacity: 0.75; } 92% { opacity: 0; } }
-  @keyframes shine { from { background-position: 120% 0; } to { background-position: -100% 0; } }
-  @keyframes glow { 50% { box-shadow: 0 0 38px rgba(255, 180, 80, 0.6); } }
-  @keyframes pulse { 50% { box-shadow: 0 6px 42px rgba(255, 190, 90, 0.8); } }
-  .hero h1 { margin: 0 0 8px; max-width: 30em; font-family: var(--serif); font-weight: 600; font-size: clamp(20px, 2.6vw, 28px); line-height: 1.5; letter-spacing: 0.06em; text-wrap: balance; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 26px; padding: 0; list-style: none; }
-  .chips li { font-size: 13px; color: var(--ink); padding: 3px 12px; border-radius: 999px; background: rgba(10, 16, 48, 0.55); border: 1px solid var(--line); }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 16px; padding: 13px 24px; border-radius: 999px; line-height: 1.2; transition: transform 0.15s ease, box-shadow 0.15s ease; }
-  .btn:active { transform: translateY(1px); }
-  .btn svg { width: 20px; height: 20px; flex: none; }
-  .btn-gold { color: var(--lamp-ink); background: linear-gradient(180deg, #ffe39a, var(--lamp-2)); box-shadow: 0 6px 24px rgba(255, 190, 90, 0.35); }
-  .btn-gold:hover, .btn-gold:focus-visible { box-shadow: 0 8px 32px rgba(255, 190, 90, 0.55); outline: none; }
-  .btn-line { color: var(--ink); border: 1.5px solid rgba(255, 207, 110, 0.7); background: rgba(10, 16, 48, 0.55); }
-  .btn-line:hover, .btn-line:focus-visible { background: rgba(255, 207, 110, 0.12); outline: none; }
-  .btn small { display: block; font-weight: 400; font-size: 12px; opacity: 0.8; margin-top: 2px; }
-  .hint { margin: 12px 0 0; font-size: 14px; color: var(--dim); }
-  .hint a { color: var(--lamp); }
-  /* 插画 / 实机截图说明（合规 M-6 / E-5：实机图和宣传插画要分清楚）；字小、颜色淡，不抢正文 */
-  .art-note, .shots-note { margin: 6px 0 0; font-size: 12px; color: var(--faint); }
-  .shots-note { margin: -24px 0 28px; font-size: 13px; }
-  .feature .odds-link { margin: 10px 0 0; font-size: 14px; }
+  /* 第一屏：分层的海上夜景，各层各自慢慢动 */
+  .hero { position: relative; height: 100vh; height: 100svh; min-height: 30rem; overflow: hidden; container-type: size; background: var(--night); }
+  .scene { position: absolute; left: 50%; bottom: calc((100cqh - max(100cqh, 66.667cqw)) * .45); width: max(100cqw, 150cqh); aspect-ratio: 3 / 2; transform: translateX(-50%); }
+  .layer { position: absolute; will-change: transform; }
+  .sky { inset: -1.5%; background: url(sky.jpg) center / cover no-repeat; }
+  .glow { left: 25.3%; top: 27.8%; width: 46%; aspect-ratio: 1; margin: -23% 0 0 -23%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,236,170,.34), rgba(255,236,170,.1) 45%, rgba(255,236,170,0) 70%); animation: breathe 7s ease-in-out infinite; }
+  .star { width: .22%; aspect-ratio: 1; border-radius: 50%; background: #fff6d8; animation: twinkle 4s ease-in-out infinite; }
+  .glint { width: 1.1%; height: .16%; border-radius: 50%; background: #fff3c2; opacity: 0; animation: glint 3.2s ease-in-out infinite; }
+  .cloud { background: center / contain no-repeat; animation: drift linear infinite; }
+  .c1 { left: 0; top: 13%; width: 34%; aspect-ratio: 730 / 260; background-image: url(cloud1.webp); animation-duration: 170s; animation-delay: -60s; opacity: .92; }
+  .c2 { left: 0; top: 42%; width: 28%; aspect-ratio: 730 / 260; background-image: url(cloud2.webp); animation-duration: 210s; animation-delay: -150s; opacity: .8; }
+  .c3 { left: 0; top: 30%; width: 24%; aspect-ratio: 660 / 300; background-image: url(cloud3.webp); animation-duration: 130s; animation-delay: -20s; }
+  .c4 { left: 0; top: 6%; width: 16%; aspect-ratio: 500 / 220; background-image: url(cloud4.webp); animation-duration: 150s; animation-delay: -105s; opacity: .85; }
+  .island { left: 3%; bottom: 25.5%; width: 60%; aspect-ratio: 1536 / 700; background: url(island.webp) center / contain no-repeat; }
+  .mist { left: 2%; bottom: 25%; width: 62%; height: 7%; background: radial-gradient(closest-side, rgba(220,240,255,.34), rgba(220,240,255,0)); animation: breathe 9s ease-in-out infinite; }
+  .wave { left: -4%; width: 108%; aspect-ratio: 1536 / 544; background: url(waves.webp) center / 100% 100% no-repeat; }
+  .w-back { bottom: -11%; transform-origin: 50% 100%; filter: brightness(.72) saturate(.9); animation: swell-back 11s ease-in-out infinite; }
+  .w-front { bottom: -17%; animation: swell 8s ease-in-out infinite; }
+  .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(7,16,40,.55) 0%, rgba(7,16,40,0) 22%), linear-gradient(to top, var(--deep) 0%, rgba(7,16,40,0) 16%); }
 
-  /* 通用小节 */
-  section { padding-block: 72px; }
-  .kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; color: var(--lamp); font-family: var(--serif); font-weight: 600; font-size: 16px; letter-spacing: 0.3em; }
-  .kicker::before { content: ""; width: 28px; height: 1px; background: linear-gradient(90deg, rgba(255, 207, 110, 0), var(--lamp)); }
-  .kicker::after { content: "✦"; font-size: 10px; letter-spacing: 0; opacity: 0.8; }
-  h2 { margin: 0 0 14px; font-family: var(--brush); font-weight: 400; font-size: clamp(34px, 4.6vw, 52px); letter-spacing: 0.06em; line-height: 1.25; text-wrap: balance; color: #fff3d6; text-shadow: 0 0 28px rgba(255, 190, 90, 0.25); }
-  .lead { margin: 0 0 36px; max-width: 40em; color: var(--dim); }
+  .title { position: absolute; z-index: 3; right: 5%; top: 21%; width: min(46%, 46rem); animation: rise 1.4s ease-out both .2s; }
+  .title .mark { position: relative; }
+  .title .mark img { width: 100%; height: auto; }
+  .title .sheen { position: absolute; inset: 0; -webkit-mask: url(title.webp) center / 100% 100% no-repeat; mask: url(title.webp) center / 100% 100% no-repeat; background: linear-gradient(105deg, rgba(255,255,255,0) 42%, rgba(255,250,225,.7) 50%, rgba(255,255,255,0) 58%) no-repeat; background-size: 260% 100%; animation: sheen 9s ease-in-out infinite 2s; }
+  .title p { margin: .2rem 0 0; text-align: center; font: 400 clamp(.72rem, 1.15vw, .95rem)/1.6 var(--sans); letter-spacing: .32em; color: var(--soft); }
+  .down { position: absolute; z-index: 3; left: 50%; bottom: 1.3rem; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: .3rem .8rem; text-decoration: none; font-size: .85rem; letter-spacing: .28em; text-indent: .28em; color: var(--gold); text-shadow: 0 1px 6px rgba(4,10,28,.9); white-space: nowrap; }
+  .down::after { content: ""; width: .7rem; height: .7rem; border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold); transform: rotate(45deg); animation: nudge 2.2s ease-in-out infinite; }
+  html[data-lang="zh"] .l-en, html[data-lang="en"] .l-zh { display: none !important; }
+  .nav .brand, .lang { white-space: nowrap; }
+  .lang { padding: .1rem .1rem; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--gold); font: inherit; font-size: .82rem; letter-spacing: .1em; cursor: pointer; }
+  .lang:hover { border-bottom-color: var(--gold); }
+  .title .slogan-en { margin-top: .5rem; font: 400 clamp(.85rem, 1.3vw, 1.05rem)/1.6 var(--serif); letter-spacing: .08em; color: var(--ink); }
 
-  /* 游戏特色 */
-  .features { display: grid; gap: 56px; }
-  .feature { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: center; }
-  .feature:nth-child(even) { grid-template-columns: 1fr 1.25fr; }
-  .feature:nth-child(even) .shot { order: 2; }
-  .shot { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); aspect-ratio: 16 / 9; background: var(--panel); }
-  .shot img { width: 100%; height: 100%; object-fit: cover; }
-  /* 宣传插画（versionCode 55 起）：按原图 1200×630 比例整张显示不裁边，右下角压一个“宣传插画”角标；文字下面再写一行说明（合规要求图上、页面上都标） */
-  .shot.promo { position: relative; aspect-ratio: 1200 / 630; }
-  .shot.promo .promo-tag { position: absolute; right: 10px; bottom: 10px; font-family: var(--sans); font-size: 12px; line-height: 1.6; color: #fff; background: rgba(10, 14, 28, 0.85); border: 1px solid #c9d1e0; border-radius: 6px; padding: 1px 8px; }
-  .shot.promo .promo-tag.tr { top: 10px; bottom: auto; } /* 12-13 6.9 宣传图：右下是「画面全新」大字，角标挪到右上（那里只有月亮） */
-  .feature .promo-note { margin: 10px 0 0; font-size: 13px; color: var(--faint); }
-  .feature h3 { margin: 0 0 10px; font-family: var(--serif); font-weight: 600; font-size: 28px; letter-spacing: 0.06em; color: #fff3d6; }
-  /* 中文长标题按「 · 」分段折行：每段包一个 .nw，避免手机宽度把「灯火月卡」拆成「灯 / 火月卡」 */
-  .feature h3 .nw { white-space: nowrap; }
-  /* 角标整块不折行：11-16 线上 1280 宽中文截图里「版本号 + 新」角标被拆成两行 */
-  .feature h3 .new { font-family: var(--sans); font-size: 12px; font-weight: 700; color: var(--lamp-ink); background: var(--lamp); border-radius: 6px; padding: 1px 7px; margin-left: 8px; vertical-align: 4px; letter-spacing: 0.04em; white-space: nowrap; }
-  .feature p { margin: 0 0 10px; color: var(--dim); }
-  .feature ul { margin: 0; padding-left: 1.1em; color: var(--dim); }
-  .feature li { margin: 2px 0; }
-  .feature li::marker { color: var(--lamp); }
+  @keyframes breathe { 0%,100% { opacity: .6; } 50% { opacity: 1; } }
+  @keyframes twinkle { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+  @keyframes glint { 0%,100% { opacity: 0; transform: scaleX(.4); } 50% { opacity: .9; transform: scaleX(1); } }
+  @keyframes drift { from { transform: translateX(-110%); } to { transform: translateX(460%); } }
+  @keyframes swell { 0%,100% { transform: translate3d(-1.2%, 0, 0); } 50% { transform: translate3d(1.2%, -2.2%, 0); } }
+  @keyframes swell-back { 0%,100% { transform: scaleX(-1) translate3d(-1.5%, -1.6%, 0); } 50% { transform: scaleX(-1) translate3d(1.5%, .4%, 0); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(1.2rem); } to { opacity: 1; transform: none; } }
+  @keyframes sheen { 0%, 62% { background-position: 130% 0; } 100% { background-position: -60% 0; } }
+  @keyframes nudge { 0%,100% { translate: 0 0; opacity: 1; } 55% { translate: 0 .35rem; opacity: .45; } }
 
-  /* 截图条 */
-  .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: min(560px, 82vw); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin-top: 8px; }
-  .gallery .shot { scroll-snap-align: start; }
+  /* 往下：一段一屏的节奏，滚到才浮出来 */
+  section { position: relative; padding: 6.5rem 6vw; overflow: hidden; }
+  .kicker { margin: 0 0 .6rem; text-align: center; font: 400 .8rem/1 var(--sans); letter-spacing: .4em; color: var(--gold-2); }
+  h2 { margin: 0; text-align: center; font: 600 clamp(1.7rem, 3.2vw, 2.5rem)/1.3 var(--serif); letter-spacing: .14em; color: var(--gold); }
+  .rule { width: 9rem; height: 1px; margin: 1.4rem auto 3.2rem; background: linear-gradient(to right, rgba(241,217,160,0), var(--gold-2), rgba(241,217,160,0)); }
+  .reveal { opacity: 0; transform: translateY(1.6rem); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: none; }
 
-  /* 下载 */
-  /* 11-22 删安装包卡后只剩 Google Play 一张卡：改单列占满，和下面的提示框同宽（原两列会让卡只占左半边、右边空着） */
-  .downloads { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
-  .dl { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 26px 26px 24px; display: flex; flex-direction: column; gap: 14px; }
-  .dl.apk { border-color: rgba(255, 207, 110, 0.45); background: linear-gradient(180deg, var(--panel-2), var(--panel)); }
-  .dl h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 24px; letter-spacing: 0.04em; display: flex; align-items: center; gap: 10px; }
-  .dl h3 svg { width: 26px; height: 26px; }
-  .dl p { margin: 0; color: var(--dim); font-size: 15px; }
-  .meta { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0; font-size: 14px; }
-  .meta dt { color: var(--faint); }
-  .meta dd { margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .apk-row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-  .qr { display: flex; gap: 12px; align-items: center; font-size: 13px; color: var(--dim); }
-  .qr img { width: 96px; height: 96px; border-radius: 8px; background: #fff; padding: 6px; }
-  .hash { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--faint); }
-  .hash code { font: 12px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--dim); word-break: break-all; }
-  .hash button { font: inherit; color: var(--lamp); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; cursor: pointer; }
-  .note { margin: 18px 0 0; padding: 14px 18px; border-radius: 12px; background: rgba(79, 227, 193, 0.08); border: 1px solid rgba(79, 227, 193, 0.28); color: var(--dim); font-size: 14px; }
-  .note b { color: var(--ink); }
+  .games { background: linear-gradient(to bottom, var(--deep), #0b1838 60%, var(--deep)); }
+  .game { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 3.5vw; max-width: 72rem; margin: 0 auto 4.5rem; }
+  .game:nth-of-type(even) .shot { order: 2; }
+  .game:last-of-type { margin-bottom: 0; }
+  .shot { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: #060c20; box-shadow: 0 1.2rem 2.4rem rgba(2,6,20,.55); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s ease; }
+  .game:hover .shot img.bg { transform: scale(1.04); }
+  .shot .fig { position: absolute; right: 6%; bottom: 0; width: auto; height: 86%; object-fit: contain; }
+  .stage { position: absolute; left: 50%; top: 50%; translate: -50% -50%; background: center / cover no-repeat; opacity: 0; transition: opacity .6s ease; }
+  .shot.live .stage { opacity: 1; }
+  .act { position: absolute; left: 0; top: 0; opacity: 0; background-repeat: no-repeat; background-size: 100% 100%; will-change: transform, opacity; pointer-events: none; }
+  .tracer { border-radius: 2px; background: linear-gradient(to right, rgba(255,196,96,0), #ffd98a 60%, #fff6d8); }
+  .games .deco { position: absolute; pointer-events: none; background: center / contain no-repeat; opacity: .13; animation: sway 26s ease-in-out infinite; }
+  .games .d1 { left: -4%; top: 4rem; width: min(30vw, 26rem); aspect-ratio: 730 / 260; background-image: url(cloud1.webp); }
+  .games .d2 { right: -5%; top: 38%; width: min(26vw, 22rem); aspect-ratio: 660 / 300; background-image: url(cloud3.webp); animation-delay: -9s; }
+  .games .d3 { left: -3%; top: 70%; width: min(24vw, 20rem); aspect-ratio: 730 / 260; background-image: url(cloud2.webp); animation-delay: -17s; }
+  .games .tide { position: absolute; left: 0; right: 0; bottom: 0; height: min(16vw, 11rem); pointer-events: none; opacity: .2; background: url(waves.webp) center bottom / auto 190% repeat-x; -webkit-mask: linear-gradient(to bottom, transparent, #000 70%); mask: linear-gradient(to bottom, transparent, #000 70%); }
+  .games > :not(.deco):not(.tide) { position: relative; }
+  @keyframes sway { 0%,100% { translate: 0 0; } 50% { translate: 2.2rem -.4rem; } }
+  .info .state { display: inline-flex; align-items: center; gap: .6rem; margin-bottom: .7rem; font-size: .78rem; letter-spacing: .3em; color: var(--gold-2); }
+  .info .state::before { content: ''; width: 1.8rem; height: 1px; background: var(--gold-2); }
+  .info h3 { margin: 0; font: 600 clamp(1.5rem, 2.6vw, 2.1rem)/1.3 var(--serif); letter-spacing: .1em; }
+  .info .en { margin: .15rem 0 1.1rem; font-size: .82rem; letter-spacing: .32em; color: var(--gold-2); }
+  .info p { margin: 0 0 .4rem; color: var(--soft); }
+  .info p.e { font-size: .9rem; opacity: .8; }
+  .go { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.2rem; padding: .2rem 0; border-bottom: 1px solid var(--gold-2); color: var(--gold); text-decoration: none; font: 600 1.02rem/1.6 var(--serif); letter-spacing: .16em; transition: gap .25s ease, color .2s; }
+  .go::after { content: ''; width: .5rem; height: .5rem; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); }
+  .go:hover { gap: 1rem; color: #fff3d6; }
+  .go.gold { height: 3.3rem; margin-top: 1.4rem; padding: 0 .8rem; line-height: 3.1rem; border-style: solid; border-color: transparent; border-width: 0 1.65rem; border-image: url(cards/btn_lamp.png) 0 40 fill / 0 1.65rem stretch; color: #3a2204; text-shadow: 0 1px 0 rgba(255,240,190,.7); filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+  .go.gold::after { display: none; }
+  .go.gold:hover { gap: .6rem; color: #3a2204; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)) brightness(1.08); }
 
-  /* 安装教程 */
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: step; }
-  .step { counter-increment: step; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 18px 18px; display: flex; flex-direction: column; gap: 12px; }
-  .step h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 20px; display: flex; align-items: center; gap: 10px; }
-  .step h3::before { content: counter(step); flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--lamp-ink); background: var(--lamp); }
-  .step p { margin: 0; color: var(--dim); font-size: 14px; }
-  /* 手机提示框的示意（不是真截图，各品牌的字样会稍有不同） */
-  .mock { margin-top: auto; border-radius: 12px; background: #f4f5f9; color: #222; padding: 12px 14px; font-size: 13px; line-height: 1.55; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); }
-  .mock .t { font-weight: 700; margin-bottom: 4px; }
-  .mock .row { display: flex; justify-content: flex-end; gap: 14px; margin-top: 8px; color: #1a6ae0; font-weight: 600; }
-  .mock .row .tap { position: relative; }
-  .mock .row .tap::after { content: ""; position: absolute; inset: -4px -8px; border: 2px solid #f0a640; border-radius: 8px; }
-  .mock .sw { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .mock .toggle { flex: none; width: 34px; height: 20px; border-radius: 10px; background: #1a6ae0; position: relative; box-shadow: 0 0 0 2px #f0a640; }
-  .mock .toggle::after { content: ""; position: absolute; right: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
-  .mock .file { display: flex; gap: 10px; align-items: center; }
-  .mock .file img { width: 32px; height: 32px; border-radius: 8px; }
-  .mock .file small { display: block; color: #777; }
+  /* 节日气氛（season.js 按日期加上 data-season）*/
+  .fall { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .greet { margin-top: .9rem !important; font: 600 clamp(.95rem, 1.5vw, 1.2rem)/1.6 var(--serif) !important; letter-spacing: .5em !important; text-indent: .5em; color: var(--gold) !important; text-shadow: 0 1px 8px rgba(4,10,28,.9); }
+  .greet::before, .greet::after { content: ''; display: inline-block; vertical-align: middle; width: 2.2rem; height: 1px; margin: 0 .9rem; background: linear-gradient(to right, rgba(241,217,160,0), var(--gold-2)); }
+  .greet::after { transform: scaleX(-1); }
+  .greet .l-en { letter-spacing: .22em; }
+  @media (max-width: 600px) { .greet { letter-spacing: .3em !important; text-indent: .3em; } .greet::before, .greet::after { width: 1.4rem; margin: 0 .5rem; } }
+  .lights { position: absolute; z-index: 4; left: 3%; right: 3%; top: 0; height: 1.5rem; pointer-events: none; }
+  .lights::before { content: ''; position: absolute; left: 0; right: 0; top: -1.1rem; height: 2rem; border-bottom: 1px solid rgba(20,14,8,.85); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+  .lights b { position: absolute; width: .42rem; height: .56rem; margin-left: -.21rem; border-radius: 45% 45% 50% 50%; background: currentColor; box-shadow: 0 0 .5rem .1rem currentColor; opacity: .55; animation: bulb 6s ease-in-out infinite; }
+  @keyframes bulb { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
 
-  .brands { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-  .brand-tip { background: var(--ground-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 14px; color: var(--dim); }
-  .brand-tip b { display: block; color: var(--ink); margin-bottom: 4px; }
+  /* 分享和关注 */
+  .social { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2.4rem; margin-top: 2.2rem; }
+  .social .go { margin-top: 0; }
+  .social svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
+  .social .go::after { display: none; }
+  .social [hidden] { display: none; }
 
-  .faq { margin-top: 36px; display: grid; gap: 10px; }
-  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0 18px; }
-  summary { cursor: pointer; padding: 14px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--lamp); font-weight: 400; font-size: 20px; line-height: 1; }
-  details[open] summary::after { content: "−"; }
-  details p { margin: 0 0 14px; color: var(--dim); font-size: 15px; }
+  .about { text-align: center; }
+  .about p { max-width: 38rem; margin: 0 auto .5rem; color: var(--soft); }
+  .about p.big { font: 400 clamp(1.1rem, 2vw, 1.4rem)/1.9 var(--serif); letter-spacing: .12em; color: var(--ink); }
 
-  /* 关于 / 页脚 */
-  .studio { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4); }
-  .studio .banner { width: 100%; height: auto; aspect-ratio: 2000 / 760; object-fit: cover; }
-  .about { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: 26px 28px 28px; }
-  .about p { margin: 0; color: var(--dim); }
-  .about .links { display: flex; gap: 10px; flex-wrap: wrap; }
-  footer { padding-block: 32px 48px; color: var(--faint); font-size: 13px; border-top: 1px solid var(--line); }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: space-between; align-items: center; }
-  footer .mark { display: flex; align-items: center; gap: 12px; }
-  footer .mark img { width: 56px; height: 56px; }
-  footer a { color: var(--dim); }
+  footer { padding: 2.6rem 6vw 3rem; border-top: 1px solid rgba(241,217,160,.14); text-align: center; font-size: .85rem; color: var(--soft); }
+  footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.6rem; margin-bottom: .9rem; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--gold); }
 
-  @media (max-width: 860px) {
-    section { padding-block: 56px; }
-    .feature, .feature:nth-child(even) { grid-template-columns: 1fr; gap: 18px; }
-    .feature:nth-child(even) .shot { order: 0; }
-    .steps { grid-template-columns: 1fr 1fr; }
-    .about { grid-template-columns: 1fr; padding: 20px; }
+  @media (max-width: 760px) {
+    .nav { padding: .8rem 4vw; }
+    .nav ul { gap: .8rem; }
+    .nav li a { font-size: .82rem; letter-spacing: .04em; }
+    .nav .brand { margin-right: .9rem; font-size: .95rem; letter-spacing: .06em; }
+    .hero { background: linear-gradient(to bottom, #060d26, var(--night) 55%); }
+    .scene { left: 0; bottom: 0; width: 210cqw; transform: translateX(-7%); }
+    .sky { -webkit-mask: linear-gradient(to bottom, transparent 2%, #000 24%); mask: linear-gradient(to bottom, transparent 2%, #000 24%); }
+    .title { left: 5%; right: 5%; top: 5.5rem; width: auto; }
+    section { padding: 4.5rem 6vw; }
+    .game { grid-template-columns: 1fr; gap: 1.4rem; margin-bottom: 3.5rem; }
+    .game:nth-of-type(even) .shot { order: 0; }
   }
-  @media (max-width: 560px) {
-    .nav .wrap { gap: 10px; }
-    .nav nav a { padding: 6px 7px; font-size: 14px; }
-    .lang-switch button { padding: 6px 8px; font-size: 13px; }
-    /* 11-16（小智派「英文 412 顶栏 Privacy 被切成 Privac」）：英文四个链接比中文长，401~560 宽四个都显示时差十几像素放不下；
-       只给英文把链接左右内边距 7→5、顶栏间距 10→8，字号不变；中文不进这两行（中文本来放得下） */
-    html[lang="en"] .nav .wrap { gap: 8px; }
-    html[lang="en"] .nav nav a { padding: 6px 5px; }
-    .brand span { display: none; }
-    /* 11-16 ③（小智派「英文 390 首屏下载按钮回到首屏」）：手机上首图矮一点、版本横幅改成标签在上整行排字、
-       下载按钮排到属性标签前面（标签紧跟在按钮下面，仍在首屏区）；量法 docs/qa/site67-en-390-top.png，改前 Google Play 按钮顶在 y≈1155 */
-    /* 11-16 ④ 续：插画句 + chip-key 挪到按钮上方后，英文 390 首屏 Google Play 按钮顶在 y≈830、按钮被 844 切掉（docs/qa/site-hero390fix-en-390f.png），
-       首图再矮约 55px（110vw → 96vw），让按钮整颗回到首屏 */
-    .hero-art { height: min(96vw, 560px); }
-    .hero-body .wrap { display: flex; flex-direction: column; align-items: flex-start; }
-    .hero-body .wrap > * { max-width: 100%; }
-    /* 11-16 ④（小检 390 首屏复查 2 处合规，小智定改法）：手机首屏必须同时看到「含广告 · 含随机道具」和「宣传插画」。
-       插画句提到版本横幅正下方（news -2、art-note -1）；属性标签拆开（chips 变 display: contents），
-       只把 .chip-key「免费下载 · 含广告 · 可选内购（含随机道具）」留在下载按钮上方，其余三个排到安装提示后面，免得把按钮挤出首屏。只改手机排法，1280 宽不变 */
-    .hero-body .news { order: -2; margin-bottom: 6px; }
-    .hero-body .art-note { order: -1; margin: 0 0 12px; }
-    .hero-body .chips { display: contents; }
-    .hero-body .chips li { order: 1; margin-top: 8px; }
-    .hero-body .chips li.chip-key { order: 0; margin-top: 12px; }
-    .hero .cta { width: 100%; margin-top: 12px; }
-    .hero-art .bg { background-image: url("assets/hero-sm-xmas-1206.jpg"); background-position: 50% 30%; }
-    .hero-art .flash { background: radial-gradient(ellipse 70% 50% at 82% 4%, rgba(200, 216, 255, 0.9), rgba(110, 140, 255, 0.28) 38%, transparent 70%); }
-    .hero-top .wrap { padding-block: 18px 0; }
-    .hero .logo { width: 62vw; } /* 手机上标志小一点，别压到飞机的上翼 */
-    .hero-body { margin-top: -96px; }
-    .hero-body .wrap { padding-block: 0 40px; }
-    .news { flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 14px 12px; font-size: 14px; line-height: 1.55; border-radius: 18px; }
-    .btn { width: 100%; justify-content: center; }
-    .steps { grid-template-columns: 1fr; }
-    .qr, .desk-only { display: none; }
-  }
-  @media (max-width: 400px) {
-    .nav nav a[href="lastlamp/privacy.html"] { display: none; } /* 窄屏顶栏放不下：隐私政策页脚和“关于我们”里都有 */
-  }
-  /* 11-16 ⑤（小检 360×640 不滚动复查判“不过”：「含广告 · 含随机道具」那行底边超出首屏 21px，小智派）：
-     只在 ≤380 宽的手机上把首图再矮一点（96vw → 88vw，360 宽时约 346 → 317，省约 29px），390 / 412 宽不进这一段、排法不变 */
-  @media (max-width: 380px) {
-    .hero-art { height: 88vw; }
-    /* 11-16 ⑥（小智派「英文 360×640 首屏『含广告 / 内购』整行放进首屏」，改前底边超出 97px）：英文横幅和标语都比中文长很多，
-       只在英文 ≤380 宽把 chip-key 提到标语上面（横幅 → 插画句 → chip-key → 标语 → 按钮），省掉标语那几行的高度；
-       不加字、不删字、不改字号；中文（html lang=zh-CN）和英文 390 / 412 宽都不进这条，排法不变 */
-    html[lang="en"] .hero-body .news { order: -3; }
-    html[lang="en"] .hero-body .art-note { order: -2; }
-    html[lang="en"] .hero-body .chips li.chip-key { order: -1; margin-top: 0; margin-bottom: 12px; }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } .hero-art .bg, .hero-art .rain, .hero-art .flash, .news, .news b, .hero .cta .btn-gold { animation: none; } }
-</style>
-<!--
-  ===== 11-16 特效改版（老板「优化一下官网设计比较酷特效拉满的风格」，阿灯）=====
-  只加视觉层，不改任何文字、链接、概率公示、下载按钮和 APK；全部集中在下面这段 <style id="fx">、紧跟的开关脚本和页尾 <script id="fx-js">。
-  撤回：在官网仓库 git revert 这一笔提交（只动 index.html 这三段）。
-  开关：html.fx 才启用滚动进场（没有 IntersectionObserver、或系统开了“减少动态效果”时不加，页面就是原来的静态样子）。
-  首屏入场只做位移 / 光效，不把内容设成透明或裁掉：动画没跑完时文字、截图、下载按钮、概率公示入口也一直可见（11-16 修，见 docs/last-lamp-handoff.md）。
-  滚动渐显和截图揭开（11-16 第三笔「拉满」）只作用在 .fx-hide 上：用户真的滚动过才给视口下方的元素加，进视口就去掉；没有用户操作（无头截图、抓取）、JS 没跑时内容全部照常显示。
-  性能：粒子只画在首屏、离开首屏 / 切到后台就停；手机粒子减半、像素比上限 1.5。
-  层级：粒子 / 光带都在 .hero-art 里（z-index 1），文字和按钮所在的 .hero-body 是 z-index 2，盖不住下载按钮和概率公示入口。
--->
-<script>
-  // 滚动进场要先把内容藏起来：必须在首次绘制前决定开不开，所以放在 head 里
-  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && 'IntersectionObserver' in window) document.documentElement.classList.add('fx')
-</script>
-<style id="fx">
-  :root { --fx-gold: rgba(255, 207, 110, 0.55); --fx-glow: 0 0 36px rgba(255, 190, 90, 0.32); --fx-ease: cubic-bezier(0.2, 0.8, 0.2, 1); }
-
-  /* 页面背景：夜空星点 + 两团远处的灯光（固定在视口，滚动时有景深感）；纯 CSS，不加图片。
-     用 position: fixed 的伪元素而不是 background-attachment: fixed：后者滚动时整页重绘，手机上会卡 */
-  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background:
-    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.7), transparent 60%),
-    radial-gradient(1px 1px at 72% 34%, rgba(255, 255, 255, 0.55), transparent 60%),
-    radial-gradient(1.5px 1.5px at 38% 72%, rgba(255, 236, 190, 0.6), transparent 60%),
-    radial-gradient(1px 1px at 88% 82%, rgba(255, 255, 255, 0.5), transparent 60%),
-    radial-gradient(1px 1px at 56% 8%, rgba(255, 255, 255, 0.5), transparent 60%),
-    radial-gradient(60vw 40vw at 100% 30%, rgba(79, 227, 193, 0.06), transparent 70%),
-    radial-gradient(60vw 40vw at 0% 75%, rgba(255, 190, 90, 0.07), transparent 70%); }
-
-  /* 顶部阅读进度条（灯火色） */
-  .fx-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 30; pointer-events: none; transform-origin: 0 50%; transform: scaleX(var(--fx-p, 0));
-    background: linear-gradient(90deg, var(--teal), var(--lamp), #fff3d6); box-shadow: 0 0 12px rgba(255, 207, 110, 0.85); }
-
-  /* ---- 首屏 ---- */
-  .hero-art .fx-sparks { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-  /* 灯塔光带：一道暖光斜着扫过画面，像灯塔的光转过来 */
-  .hero-art .fx-sweep { position: absolute; inset: -20% -40%; z-index: 1; pointer-events: none; mix-blend-mode: screen;
-    background: linear-gradient(100deg, transparent 38%, rgba(255, 226, 150, 0.05) 44%, rgba(255, 232, 170, 0.22) 50%, rgba(255, 226, 150, 0.05) 56%, transparent 62%);
-    transform: translateX(-60%); animation: fx-sweep 7s ease-in-out infinite; }
-  /* 鼠标跟随的柔光（只在有鼠标的设备上，JS 写 --hx / --hy） */
-  .hero-art .fx-halo { position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity 0.6s;
-    background: radial-gradient(320px circle at var(--hx, 50%) var(--hy, 40%), rgba(255, 214, 140, 0.22), transparent 70%); }
-  .hero:hover .hero-art .fx-halo { opacity: 1; }
-  @keyframes fx-sweep { 0% { transform: translateX(-60%); } 55%, 100% { transform: translateX(60%); } }
-
-  /* 首屏入场：标志从光里浮出来、横幅 / 标题 / 标签 / 按钮依次升起 */
-  html.fx .hero .logo { animation: fx-logo 1.4s var(--fx-ease) both, fx-logo-glow 4s ease-in-out 1.4s infinite; }
-  html.fx .hero-body .news { animation: fx-rise 0.9s var(--fx-ease) 0.35s both, glow 2.4s ease-in-out 1.3s infinite; }
-  html.fx .hero h1 { animation: fx-rise 0.9s var(--fx-ease) 0.5s both; }
-  html.fx .hero .chips { animation: fx-rise 0.9s var(--fx-ease) 0.62s both; }
-  html.fx .hero .cta { animation: fx-rise 0.9s var(--fx-ease) 0.74s both; }
-  html.fx .hero .hint, html.fx .hero .art-note { animation: fx-rise 0.9s var(--fx-ease) 0.86s both; }
-  /* 入场只做位移、不做透明：动画万一没跑完（老设备卡顿、截图 / 抓取工具），标题、公告和下载按钮也照样看得见（11-16 无头截图发现过全藏的问题） */
-  @keyframes fx-logo { from { transform: translateY(-18px) scale(0.96); } to { transform: none; } }
-  @keyframes fx-logo-glow { 0%, 100% { filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 10px rgba(255, 200, 110, 0.25)); } 50% { filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 26px rgba(255, 200, 110, 0.6)); } }
-  @keyframes fx-rise { from { transform: translateY(22px); } to { transform: none; } }
-
-  /* ---- 按钮：悬停发光 + 一道光扫过（光在文字下面，不挡字） ---- */
-  .btn { position: relative; isolation: isolate; overflow: hidden; transition: transform 0.25s var(--fx-ease), box-shadow 0.25s, background-color 0.25s, border-color 0.25s; }
-  .btn::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; transform: translateX(-120%);
-    background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%); }
-  .btn-line::after { background: linear-gradient(105deg, transparent 30%, rgba(255, 207, 110, 0.28) 50%, transparent 70%); }
-  .btn:hover::after, .btn:focus-visible::after { transform: translateX(120%); transition: transform 0.75s var(--fx-ease); }
-  .btn:hover, .btn:focus-visible { transform: translateY(-2px); }
-  .btn-gold:hover, .btn-gold:focus-visible { box-shadow: 0 10px 40px rgba(255, 190, 90, 0.7), 0 0 0 1px rgba(255, 240, 200, 0.6) inset; }
-  .btn-line:hover, .btn-line:focus-visible { border-color: var(--lamp); box-shadow: var(--fx-glow); }
-  .nav nav a { transition: color 0.2s, background-color 0.2s, text-shadow 0.2s; }
-  .nav nav a:hover, .nav nav a:focus-visible { text-shadow: 0 0 12px rgba(255, 207, 110, 0.7); }
-
-  /* ---- 卡片：悬停浮起 + 金边发光 + 跟着鼠标走的光斑（光斑在内容下面，isolation 保证不盖字） ---- */
-  .shot, .dl, .step, .brand-tip, details, .studio { transition: transform 0.35s var(--fx-ease), box-shadow 0.35s, border-color 0.35s; }
-  .dl, .step, .brand-tip, details { position: relative; isolation: isolate; }
-  .dl::before, .step::before, .brand-tip::before, details::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.35s;
-    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 207, 110, 0.12), transparent 65%); }
-  .dl:hover::before, .step:hover::before, .brand-tip:hover::before, details:hover::before { opacity: 1; }
-  .shot:hover, .dl:hover, .step:hover, .brand-tip:hover, .studio:hover { transform: translateY(-4px); border-color: var(--fx-gold);
-    box-shadow: 0 22px 56px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 207, 110, 0.22), var(--fx-glow); }
-  details:hover, details[open] { border-color: var(--fx-gold); box-shadow: 0 0 28px rgba(255, 190, 90, 0.16); }
-  .shot img { transition: transform 0.8s var(--fx-ease), filter 0.8s; }
-  .shot:hover img { transform: scale(1.045); filter: saturate(1.12) brightness(1.06); }
-  .gallery { padding-top: 8px; } /* 横向截图条是滚动容器：给悬停浮起留 8px，免得顶边被裁 */
-  .shot.promo .promo-tag { z-index: 2; } /* 「宣传插画」角标永远在图上面，放大也不被盖 */
-  /* APK 卡：金色流光边框，让下载更显眼（只加强，不弱化） */
-  .dl.apk { overflow: hidden; }
-  .dl.apk::after { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; pointer-events: none; padding: 1px;
-    background: conic-gradient(from var(--fx-a, 0deg), transparent 0 70%, rgba(255, 207, 110, 0.9) 85%, transparent 100%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: fx-spin 5s linear infinite; }
-  @property --fx-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-  @keyframes fx-spin { to { --fx-a: 360deg; } }
-  .step h3::before { box-shadow: 0 0 0 0 rgba(255, 207, 110, 0.6); transition: box-shadow 0.35s; }
-  .step:hover h3::before { box-shadow: 0 0 0 6px rgba(255, 207, 110, 0.15), 0 0 18px rgba(255, 207, 110, 0.8); }
-
-  /* ---- 区块转场：每个区块顶上一道光线从中间展开，标题后面亮起一团灯光 ---- */
-  section { position: relative; }
-  section::before { content: ""; position: absolute; top: 0; left: 50%; width: min(960px, 88%); height: 1px; pointer-events: none;
-    background: linear-gradient(90deg, transparent, rgba(255, 207, 110, 0.85), transparent); box-shadow: 0 0 18px rgba(255, 207, 110, 0.6);
-    transform: translateX(-50%) scaleX(1); }
-  /* 12-06 修：光晕原来宽 min(900px, 120vw)，手机上比屏幕宽 20%，居中后往右多出 39px，把整页撑到 429 宽（手机浏览器会把整页缩小）。改成不超出自己的区块（100%），光是渐变淡出的，看起来几乎一样 */
-  section::after { content: ""; position: absolute; top: 40px; left: 50%; width: min(900px, 100%); height: 320px; transform: translateX(-50%); pointer-events: none; z-index: -1;
-    background: radial-gradient(closest-side, rgba(255, 190, 90, 0.10), transparent); }
-  #install::after { background: radial-gradient(closest-side, rgba(79, 227, 193, 0.08), transparent); }
-  main { position: relative; z-index: 0; }
-  /* 大标题金色流光字：只在支持“背景裁成文字”的浏览器上开，不支持的保持原来的实色字（避免透明字 = 丢字） */
-  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-    h2 { background: linear-gradient(100deg, #fff3d6 30%, #ffd88a 45%, #fff9ea 50%, #ffd88a 55%, #fff3d6 70%); background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 0 18px rgba(255, 190, 90, 0.25)); }
-  }
-  html.fx h2.fx-in { animation: fx-h2 1.6s var(--fx-ease) both; }
-  @keyframes fx-h2 { from { background-position: 100% 0; } to { background-position: 0 0; } }
-
-  /* ---- 滚动进场（只在 html.fx 下；JS 进视口时加 .fx-in） ---- */
-  html.fx section::before { transform: translateX(-50%) scaleX(0); transition: transform 1.3s var(--fx-ease); }
-  html.fx section.fx-in::before { transform: translateX(-50%) scaleX(1); }
-  /* 只位移不隐藏（同上：进场没触发 / 没跑完时内容仍完整可读；原来的透明渐显和截图“侧面揭开”已去掉） */
-  html.fx .fx-rv { transform: translateY(32px); transition: transform 0.9s var(--fx-ease); transition-delay: var(--fx-d, 0s); }
-  html.fx .fx-rv.fx-in { transform: none; }
-
-  /* ---- 拉满（11-16 第三笔）：渐显 + 模糊聚焦、截图从中间向两侧揭开并回缩、首屏视差、标题呼吸光、截图 3D 倾斜 ----
-     藏内容的样式只挂在 .fx-hide 上，而 .fx-hide 只由 JS 在「用户第一次真的滚动 / 滚轮 / 触摸 / 按键」时，加给当时还在视口下方的元素；
-     进视口时 IntersectionObserver 去掉。所以：JS 没跑、无头截图 / 搜索抓取（没有用户操作）、首屏已看到的内容 → 永远不会被藏；
-     动画没播（transition 不跑）时去掉 .fx-hide 就直接是最终样子。减少动态效果时 head 不加 html.fx，下面全部不生效。 */
-  html.fx .fx-rv { transition: transform 0.9s var(--fx-ease), opacity 0.9s var(--fx-ease), filter 0.9s var(--fx-ease); transition-delay: var(--fx-d, 0s); }
-  html.fx .fx-rv.fx-hide { opacity: 0; filter: blur(8px); }
-  html.fx .shot { transition: transform 0.35s var(--fx-ease), box-shadow 0.35s, border-color 0.35s, clip-path 1.1s var(--fx-ease); }
-  html.fx .shot.fx-hide { clip-path: inset(0 50% 0 50% round 14px); }
-  html.fx .shot.fx-hide img { transform: scale(1.18); filter: brightness(1.6) saturate(0.6); }
-  /* 首屏视差：背景图随滚动慢半拍下沉（用独立的 translate 属性，和原来 .bg 的 push 动画（transform）叠加、不互相覆盖） */
-  html.fx .hero-art .bg { translate: 0 calc(var(--fx-par, 0) * 1px); }
-  /* 首屏标题：升起后一直轻轻呼吸发光（只改 text-shadow，字始终是实色） */
-  html.fx .hero h1 { animation: fx-rise 0.9s var(--fx-ease) 0.5s both, fx-h1-glow 3.6s ease-in-out 1.4s infinite; }
-  @keyframes fx-h1-glow { 0%, 100% { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); } 50% { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6), 0 0 22px rgba(255, 207, 110, 0.55); } }
-  /* 截图 3D 倾斜：有鼠标的设备上跟着指针微微转（JS 写 --rx / --ry，离开归零） */
-  html.fx .shot:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); }
-  /* 打印时什么都不藏 */
-  @media print { .fx-hide { opacity: 1 !important; filter: none !important; clip-path: none !important; } .fx-hide img { transform: none !important; filter: none !important; } }
-
-  /* 系统开了“减少动态效果”：所有特效动画停掉，页面就是静态的、内容全可读 */
   @media (prefers-reduced-motion: reduce) {
-    .hero-art .fx-sweep, .hero-art .fx-halo, .hero-art .fx-sparks, .fx-progress { display: none; }
-    .dl.apk::after { animation: none; }
-    .btn, .shot, .dl, .step, .brand-tip, details, .studio, .shot img { transition: none; }
-    .btn::after { display: none; }
-    .shot:hover, .dl:hover, .step:hover, .brand-tip:hover, .studio:hover, .btn:hover, .shot:hover img { transform: none; }
+    html { scroll-behavior: auto; }
+    .lights b, .deco, .glow, .star, .glint, .cloud, .mist, .wave, .title, .title .sheen, .down::after { animation: none; }
+    .glint { opacity: .6; }
+    .c1 { transform: translateX(40%); } .c2 { transform: translateX(210%); } .c3 { transform: translateX(150%); } .c4 { transform: translateX(380%); }
+    .w-back { transform: scaleX(-1); }
+    .reveal { opacity: 1; transform: none; transition: none; }
   }
 </style>
 </head>
 <body>
-<div class="fx-progress" aria-hidden="true"></div>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top"><img src="assets/brand/emblem.webp" alt="" width="38" height="38"><span>森澜岛游戏</span></a>
-    <nav aria-label="页面导航" data-i18n-label="nav.label">
-      <a href="#game" data-i18n="nav.game">游戏</a>
-      <a href="#download" data-i18n="nav.download">下载</a>
-      <a href="#install" data-i18n="nav.install">安装教程</a>
-      <a href="lastlamp/privacy.html" data-i18n="nav.privacy">隐私政策</a>
-    </nav>
-    <div class="lang-switch" role="group" aria-label="语言 Language">
-      <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="true">中文</button>
-      <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
-    </div>
+<nav class="nav" aria-label="页面导航">
+  <a class="brand" href="#top"><span class="l-zh">森澜岛游戏</span><span class="l-en">Senlan Island</span></a>
+  <ul>
+    <li><a href="#games"><span class="l-zh">游戏</span><span class="l-en">Games</span></a></li>
+    <li><a href="#about"><span class="l-zh">关于</span><span class="l-en">About</span></a></li>
+    <li><a href="#contact"><span class="l-zh">联系</span><span class="l-en">Contact</span></a></li>
+    <li><button class="lang" type="button" aria-label="Switch language / 切换语言"><span class="l-zh">EN</span><span class="l-en">中文</span></button></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="scene" role="img" aria-label="月夜的海上，一座长满树的石峰小岛，云慢慢飘过，近处海浪起伏">
+    <i class="layer sky" data-depth="0.15"></i>
+    <i class="layer glow"></i>
+    <i class="layer cloud c1" data-depth="0.25"></i>
+    <i class="layer cloud c2" data-depth="0.25"></i>
+    <i class="layer mist"></i>
+    <i class="layer island" data-depth="0.45"></i>
+    <i class="layer cloud c3" data-depth="0.6"></i>
+    <i class="layer cloud c4" data-depth="0.6"></i>
+    <i class="layer wave w-back"></i>
+    <i class="layer wave w-front"></i>
   </div>
+  <div class="shade"></div>
+  <div class="title">
+    <h1 class="mark" style="margin:0"><img src="title.webp" alt="森澜岛游戏：用心造世界，让快乐生生不息" width="790" height="330"><i class="sheen" aria-hidden="true"></i></h1>
+    <p>SENLAN ISLAND GAMES</p>
+    <p class="slogan-en l-en">Worlds made with care, joy that never runs out.</p>
+  </div>
+  <a class="down" href="#games"><span class="l-zh">向下看游戏</span><span class="l-en">Scroll</span></a>
 </header>
 
-<main id="top">
-  <div class="hero">
-    <!-- 11-16 特效：fx-sweep 灯塔光带、fx-halo 鼠标柔光、fx-sparks 火星粒子（页尾 fx-js 画），都只是装饰 -->
-    <div class="hero-art xmas" aria-hidden="true"><div class="bg"></div><div class="xmas-snow"></div><div class="fx-sweep"></div><div class="fx-halo"></div><canvas class="fx-sparks"></canvas></div>
-    <div class="hero-top">
-      <div class="wrap">
-        <img class="logo" src="assets/logo.png" alt="最后一盏灯" data-i18n-alt="hero.logoAlt" width="700" height="170">
-      </div>
+<main>
+<section class="games" id="games">
+  <i class="deco d1"></i><i class="deco d2"></i><i class="deco d3"></i><i class="tide"></i>
+  <p class="kicker reveal l-zh">OUR GAMES</p>
+  <h2 class="reveal"><span class="l-zh">我们的游戏</span><span class="l-en">Our Games</span></h2>
+  <div class="rule reveal"></div>
+
+  <article class="game reveal">
+    <div class="shot" data-scene="lamp"><img class="bg" src="g_lamp.jpg" alt="最后一盏灯：小飞机在夜海上迎击影怪，岸边是亮着灯的小镇和灯塔" loading="lazy"></div>
+    <div class="info">
+      <span class="state"><span class="l-zh">已上线</span><span class="l-en">OUT NOW</span></span>
+      <h3><span class="l-zh">最后一盏灯</span><span class="l-en">The Last Lamp</span></h3>
+      <p class="en"><span class="l-zh">THE LAST LAMP</span><span class="l-en">最后一盏灯</span></p>
+      <p class="l-zh">开着小飞机守住海边灯塔，打退每晚从海上来的影怪，把镇上的灯一盏盏点回来。</p>
+      <p class="l-en">Fly a little plane, guard the seaside lighthouse, drive back the shadows that rise from the sea each night, and relight the town lamp by lamp.</p>
+      <a class="go" href="https://lastlamp-game.github.io/"><span class="l-zh">了解更多</span><span class="l-en">More</span></a>
     </div>
-    <div class="hero-body">
-    <div class="wrap">
-      <!-- 首屏横幅（11-22 阿灯，6.8.1 / versionCode 61 上线）：主推宣传方向 A「只亮一圈」的标语（= 宣传图 A 上的字）+ 61 号里真有的设置面板（照 Play 6.8 版本说明 v7.1 第 3 条）。
-           激励视频不写：线上 switch/ads.json rewardedEnabled 是关的，玩家现在看不到入口。11-24 热更新的内容（实验期间）不对外写。
-           写到祈愿仍按小规 M-1 / M-2：同时写「随机」和「在哪看概率」，不写概率数字和抽数。
-           12-06 圣诞期（6.8.4，总管派；12-06 夜 6.8.5 热更新上线后角标、meta 跟着改 6.8.5，后面那句和首屏图不变）：角标改 6.8.4，后面那句换成圣诞周游戏里真有的内容（照 config.js EVENTS.xmas / FEST_WEEK.xmas / DRESS_UP / GIFTS.xmasStocking 和 lines 对过）：
-           平安夜守灯 12-21～27、雪夜铃三件免费拿齐（圣诞袜机身 + 登录日历第 7 天机枪 + 雪绒商店子弹）、24/25 全镇换装、12-25 圣诞袜。不写灯愿券 / 祈愿 / 付费；
-           这句不提祈愿了，所以也不用带概率链接（概率公示链接在祈愿卡、问答和页脚都还在）。12-27 撤圣诞时换回上面 6.8.1 那句（git log 里有原文） -->
-      <p class="news"><b data-i18n="hero.newsTag">6.9.0 已上线</b><span data-i18n="hero.news">圣诞周 12 月 21～27 日：限时关卡「平安夜守灯」，限定皮肤「雪夜铃」三件都能免费拿齐；24、25 日小镇换上圣诞装扮，圣诞节当天上线还能领圣诞袜（雪夜铃机身）。</span></p>
-      <!-- 11-16 小智定 A：首屏横幅里已有的「概率公示」/「Odds page」做成链接到官网概率公示页，不加新字（英文在 EN['hero.news']） -->
-      <h1 data-i18n="hero.h1">开着小飞机守住海边灯塔，打退每晚从海上来的影怪，把镇上的灯一盏盏点回来。</h1>
-      <ul class="chips">
-        <li data-i18n="hero.chip1">Android 8.0 及以上</li>
-        <li class="chip-key" data-i18n="hero.chip2">免费下载 · 含广告 · 可选内购（含随机道具）</li>
-        <li data-i18n="hero.chip3">单机 · 不联网也能玩</li>
-        <li data-i18n="hero.chip4">横屏 · 中文 / English</li>
-      </ul>
-      <div class="cta">
-        <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.lastlamp.game&amp;utm_source=website&amp;utm_medium=referral&amp;utm_campaign=v690&amp;utm_content=hero">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 2.3 13.9 12l-9.3 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1Zm10.4 10.9 2.3 2.4-10.4 6c-.3.2-.6.2-.9.2l9-8.6Zm4.2-3.3 2.2 1.3c.8.5.8 1.6 0 2.1l-2.2 1.3-2.6-2.4 2.6-2.3ZM6.9 1.6c.3 0 .6.1.9.2l10.4 6-2.3 2.4-9-8.6Z"/></svg>
-          <span data-i18n="hero.play">Google Play 下载</span>
-        </a>
-        <!-- 11-22 老板选 A（官网只讲 Google Play）：首屏第 2 个按钮（原「安装包暂停提供」）和下面那句提示（hero.hint）中英一起删；要恢复从官网仓库 git 历史取回 -->
-      </div>
-      <!-- 首屏背景 assets/hero.jpg 是宣传插画（不是实机画面），合规 M-6 要求标出来。12-06～12-27 换成圣诞新画的插画，也是插画，这句照用；平时是 v59 那张 -->
-      <p class="art-note" data-i18n="hero.artNote">首屏背景为宣传插画</p>
+  </article>
+
+  <article class="game reveal">
+    <div class="shot" data-scene="hunter"><img class="bg" src="g_horde_bg.jpg" alt="" loading="lazy"><img class="fig" src="g_horde_hero.png" alt="万魔狩：背着行囊、握着短剑的猎人站在熔岩峡谷前" loading="lazy"></div>
+    <div class="info">
+      <span class="state"><span class="l-zh">即将登场</span><span class="l-en">COMING SOON</span></span>
+      <h3><span class="l-zh">万魔狩</span><span class="l-en">Hordebane</span></h3>
+      <p class="en"><span class="l-zh">HORDEBANE</span><span class="l-en">万魔狩</span></p>
+      <p class="l-zh">一个人，杀穿成群魔物。</p>
+      <p class="l-en">One hunter against the horde.</p>
+      <a class="go" href="https://hordebane.github.io/"><span class="l-zh">进入官网</span><span class="l-en">Visit</span></a>
     </div>
+  </article>
+
+  <article class="game reveal">
+    <div class="shot" data-scene="seal"><img class="bg" src="g_seal.jpg" alt="绝杀暗局：金色瑞兽大印砸在棋盘上，四周是战鼓、战车和令旗" loading="lazy"></div>
+    <div class="info">
+      <span class="state"><span class="l-zh">制作中</span><span class="l-en">IN DEVELOPMENT</span></span>
+      <h3><span class="l-zh">绝杀暗局</span><span class="l-en">Seal Gambit</span></h3>
+      <p class="en"><span class="l-zh">SEAL GAMBIT</span><span class="l-en">绝杀暗局</span></p>
+      <p class="l-zh">各自藏好阵型，轮流出手，靠推理找出对方的破绽。</p>
+      <p class="l-en">A turn-based duel of hidden formations and deduction.</p>
     </div>
+  </article>
+</section>
+
+<section class="about" id="about">
+  <p class="kicker reveal l-zh">ABOUT</p>
+  <h2 class="reveal"><span class="l-zh">关于森澜岛</span><span class="l-en">About Us</span></h2>
+  <div class="rule reveal"></div>
+  <p class="big reveal"><span class="l-zh">用心造世界，让快乐生生不息。</span><span class="l-en">Worlds made with care, joy that never runs out.</span></p>
+  <p class="reveal"><span class="l-zh">森澜岛游戏是独立小游戏开发者。</span><span class="l-en">Senlan Island Games is an independent game studio.</span></p>
+  <div class="social reveal">
+    <a class="go" id="fb-share" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fnickooi.github.io%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.4v3.2h2.8V22z"/></svg><span class="l-zh">分享到 Facebook</span><span class="l-en">Share on Facebook</span></a>
+    <a class="go" id="fb-page" href="" data-page="" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.4v3.2h2.8V22z"/></svg><span class="l-zh">关注我们的专页</span><span class="l-en">Follow our Page</span></a>
   </div>
-
-  <section id="game">
-    <div class="wrap">
-      <p class="kicker" data-i18n="game.kicker">游戏</p>
-      <h2 data-i18n="game.h2">守住小镇的最后一盏灯</h2>
-      <p class="lead" data-i18n="game.lead">影怪每晚都从海上来。海边小镇只剩灯塔还亮着——开上你的小双翼机守住它，把被拆坏的家一栋栋修好，把居民一个个救回来。</p>
-      <!-- 合规 M-6 / E-5：截图区总说明。祈愿那张是宣传插画（图上有角标），所以写「标了宣传插画的除外」，免得和角标矛盾 -->
-      <p class="shots-note" data-i18n="game.shotsNote">以下为游戏实机截图（标了「宣传插画」的除外）。</p>
-
-      <div class="features">
-        <!-- 6.9.0（versionCode 62，12-13 业主在 Play 全面发布）：配图 = 6.9 宣传图横版定稿（宣传窗口 12-13，docs\最后一盏灯\推广图\6.9上线_1213\定稿\横版_1200x628_{中文,英文}_定稿.png 转 JPG），
-             图里有立绘和标题字，按宣传插画标角标。正文 8 条一字不改照抄游戏里的 6.9.0 更新说明（lines.zh.js / lines.en.js versionNotes['6.9.0']，0e4c56c4）。 -->
-        <article class="feature">
-          <div class="shot promo"><img src="assets/shots/promo-690.jpg" data-en-src="assets/shots/en/promo-690.jpg" alt="6.9 宣传图：灯塔光束里，小飞机打中影怪冒出新的命中火花" data-i18n-alt="shot.promo690" loading="lazy" width="1200" height="628"><span class="promo-tag tr" data-i18n="promo.tag">宣传插画</span></div>
-          <div>
-            <h3 data-i18n="f15.h3"><span class="nw">这次更新了什么</span><span class="new">6.9.0</span></h3>
-            <ul>
-              <li data-i18n="f15.li1">打中影怪的火花换了新画面，命中看得更清楚。</li>
-              <li data-i18n="f15.li2">灯塔的光束换了新画面，光里有飘着的光尘；VIP 灯塔的光更亮。</li>
-              <li data-i18n="f15.li3">首领大范围攻击的预警换了新画面，不再一闪一闪；开了「减弱动态效果」时预警带不晃动。</li>
-              <li data-i18n="f15.li4">设置里新增「减弱动态效果」，也会跟随手机的「移除动画」：打开后画面不晃，闪光、快闪变得柔和，开盒直接亮结果。</li>
-              <li data-i18n="f15.li5">新内容下载好会提示你，回到开始画面就自动换上，不用重装。</li>
-              <li data-i18n="f15.li6">联系客服的邮件会自动附上最近 3 笔订单号，查购买更快。</li>
-              <li data-i18n="f15.li7">从云端找回进度时，祈愿保底次数不会变少。</li>
-              <li data-i18n="f15.li8">修复：在开始画面关了声音，进小镇后声音按钮显示不对。</li>
-            </ul>
-          </div>
-        </article>
-        <!-- 6.8.1（versionCode 61，11-22 上线，11-22 阿灯）：配图 = 6.8 宣传图 A「只亮一圈」横图（实机画面合成，图上自带「游戏实机画面」角标和合规句），
-             源 docs/last-lamp-play/promo-6.8/out/lastlamp-68-A-onering-landscape-1200x675-{zh,en}.png 转 JPG。
-             正文照 Play 6.8 版本说明 v7.1（docs/handoff-in/copy-68-final-v7.1.md）第 3、4 条，只写 61 号里真有的；激励视频那两条不写（线上开关关着）。 -->
-        <article class="feature">
-          <div class="shot"><img src="assets/shots/promo-681.jpg" data-en-src="assets/shots/en/promo-681.jpg" alt="6.8 宣传图：灯光照亮的一圈里，小飞机在灯塔边迎战影怪（游戏实机画面）" data-i18n-alt="shot.promo681" loading="lazy" width="1200" height="675"></div>
-          <div>
-            <h3 data-i18n="f14.h3"><span class="nw">黑暗很大，</span><span class="nw">灯只要一盏</span></h3>
-            <p data-i18n="f14.p">小镇顶栏新增设置（齿轮）：音乐、音效分开开关，能看隐私政策、联系客服、删除本机数据。</p>
-            <ul>
-              <li data-i18n="f14.li1">修复：联系客服改成直接发邮件</li>
-              <li data-i18n="f14.li2">修复：设置面板开着时不再弹每日登录奖励</li>
-            </ul>
-          </div>
-        </article>
-        <!-- 华丽祈愿 / 灯塔基金 / 灯火月卡（versionCode 55 起）：正文三条一字不改照抄 Play 版本说明终版（小文 11-13，lastlamp-67-release-notes-final-1113.md，已随 55 过审），改字先找小文、小规 -->
-        <article class="feature">
-          <div class="shot promo"><img src="assets/shots/promo-67.jpg" alt="宣传插画：村民们坐着各自的小飞行器，跟着小飞机飞过海边灯塔" data-i18n-alt="shot.promo67" loading="lazy" width="1200" height="630"><span class="promo-tag" data-i18n="promo.tag">宣传插画</span></div>
-          <div>
-            <h3 data-i18n="f13.h3"><span class="nw">华丽祈愿 ·</span> <span class="nw">灯塔基金 ·</span> <span class="nw">灯火月卡</span></h3>
-            <!-- 11-16 f13.p 中英换小规原句（lastlamp-site-index-and-tw-notice-check.md ①）：加「等 / and more」因为还能抽到灯芯、星屑、钻石、碎片 -->
-            <p data-i18n="f13.p">华丽祈愿（随机获得）：华丽飞机皮肤、专属拖尾等；专属环绕和称号不靠抽，用星屑兑换或累计祈愿领取。每一档的机会和保底规则都写在祈愿页「概率公示」里，抽之前就能看到</p>
-            <ul>
-              <li data-i18n="f13.li1">灯塔基金（Google Play 付款）：1500 钻石，在任一街区守到第 10、15、20、25、30 夜时分档领取，每个存档一次</li>
-              <li data-i18n="f13.li2">灯火月卡（Google Play 付款）：立刻得 300 钻石和 30 天 VIP，之后 30 天内每天登录可领 20 钻石。一次性购买，不自动续订</li>
-            </ul>
-            <!-- 官网祈愿概率公示页入口（f13 正文是 Play 版本说明原文、不能加字，所以单独一行） -->
-            <p class="odds-link" data-i18n="f13.odds"><a href="wish-odds.html">查看祈愿概率公示（每一档的机会、第 60 次保底）</a></p>
-            <!-- 11-16 台湾法定固定句（小规 ③：规定要求官网首页载明），繁体逐字保留不改；
-                 小规原稿 class="meta"，但本页 .meta 是下载区 dl 的两列网格样式（:166），改用同块的 odds-link 样式，文字不变 -->
-            <p class="odds-link" data-i18n="f13.tw"><a href="wish-odds.html">华丽祈愿 / 幸运盒概率公示</a> · <span lang="zh-Hant">此為機會中獎商品，消費者購買或參與活動不代表即可獲得特定商品。</span></p>
-            <p class="promo-note" data-i18n="f13.note">配图为宣传插画</p>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="shot"><img src="assets/shots/embers.jpg" data-en-src="assets/shots/en/embers.jpg" alt="捡火种换子弹：画面上飘着四种火种" data-i18n-alt="shot.embers" loading="lazy" width="1280" height="720"></div>
-          <div>
-            <h3 data-i18n="f10.h3">动起来打 · 连击 · 火种</h3>
-            <p data-i18n="f10.p">影怪不只从右边来了：天上扑下来、海里跃出来，原地待太久还会被伏影偷袭，画面边上的箭头告诉你从哪来。一直打得中，子弹越烧越旺（金焰、蓝焰、炽白焰）；打散影怪掉下的火种，飞过去碰一下换 8 秒特殊子弹。</p>
-            <ul>
-              <li data-i18n="f10.li1">四种火种：打水漂、回旋灯、连锁光、三叉火</li>
-              <li data-i18n="f10.li2">帮手：灯塔光束震开影怪、亮着的路灯电走拆房子的，连输两局夜色会变浅</li>
-            </ul>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="shot"><img src="assets/shots/fogwall.jpg" data-en-src="assets/shots/en/fogwall.jpg" alt="织雾影拉出一道雾墙，子弹打进去会被吞掉" data-i18n-alt="shot.fogwall" loading="lazy" width="1280" height="720"></div>
-          <div>
-            <h3 data-i18n="f11.h3">九种影怪</h3>
-            <p data-i18n="f11.p">第 8 夜起偶尔露面，第 15 夜起成群：捣蛋影和调皮影缠着飞机捣乱，镜盾影用镜子把子弹弹开，幻影分身真假难辨，吞火影抢你的火种，灭火影死了留一团冷雾，偷灯影偷走灯火往右逃，织雾影拉出吞子弹的雾墙，影巢落在房顶上一直孵小影子。</p>
-            <ul>
-              <li data-i18n="f11.li1">每种都有破法：等镜盾影转身、认眼睛亮的真身、追回偷灯影的灯火</li>
-              <li data-i18n="f11.li2">周末副本每个主题固定搭配两种</li>
-            </ul>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="shot"><img src="assets/shots/foes.jpg" data-en-src="assets/shots/en/foes.jpg" alt="影怪：偷灯影抱着灯火逃、吞火影张嘴扑火种" data-i18n-alt="shot.foes" loading="lazy" width="1280" height="720"></div>
-          <div>
-            <h3 data-i18n="f12.h3">机身耐久 · 汽油</h3>
-            <p data-i18n="f12.p">飞机挨打会掉机身耐久，打光了灯塔掉一格灯火：精英会喷影弹、首领会砸一大片，看到预警就躲。商城有汽油，耐久低于你设的那一档自动补上；第一桶送你。</p>
-            <ul>
-              <li data-i18n="f12.li1">结算多了「本局表现」：连击、火种、躲过几发影弹</li>
-              <li data-i18n="f12.li2">扫荡、离线收益、提醒通知，还有「最高连击」排行榜</li>
-            </ul>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="shot"><img src="assets/shots/tide-battle.jpg" data-en-src="assets/shots/en/tide-battle.jpg" alt="潮汐港：小飞机迎战潮汐首领" data-i18n-alt="shot.tide" loading="lazy" width="1280" height="720"></div>
-          <div>
-            <h3 data-i18n="f7.h3">潮汐港</h3>
-            <p data-i18n="f7.p">灯塔湾对岸的第二座小镇：渔港码头、盐田、船坞、海蚀洞，四位新居民等你救回。潮水会涨会退：涨潮时贴着水面飞会被浪拖慢，退潮时礁石上可能困着村民。</p>
-            <ul>
-              <li data-i18n="f7.li1">潮汐港的影怪：浪涌影从海里扑上来、结晶影长出盐壳、锚链影甩链把你往下拽</li>
-              <li data-i18n="f7.li2">终章首领潮汐首领：涨潮时变大，退潮时露出发光的核</li>
-            </ul>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="shot"><img src="assets/shots/weather.jpg" data-en-src="assets/shots/en/weather.jpg" alt="雷暴：落雷前先出预警圈" data-i18n-alt="shot.weather" loading="lazy" width="1280" height="720"></div>
-          <div>
-            <h3 data-i18n="f8.h3">天气异常 · 高难度</h3>
-            <p data-i18n="f8.p">第 4 夜起随时会变天：暴雨让子弹射程变短，雷暴落雷要躲开预警圈（也能把影怪引进去劈），冰雹砸中会变慢，寒潮让影怪滑得更快。</p>
-            <ul>
-              <li data-i18n="f8.li1">第 15 夜起高难度：乱流让方向全反，还有四种让你开不了火的「沉默」</li>
-              <li data-i18n="f8.li2">在机库练抗性，出发前带上抗天气药水</li>
-            </ul>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="shot"><img src="assets/shots/dungeon.jpg" data-en-src="assets/shots/en/dungeon.jpg" alt="选关：灾害级周末副本" data-i18n-alt="shot.dungeon" loading="lazy" width="1280" height="720"></div>
-          <div>
-            <h3 data-i18n="f9.h3">灾害级周末副本</h3>
-            <p data-i18n="f9.p">每个周末开放灾害级副本，七个主题每周轮换：首领成群、机关遍地，整局下着主题天气。</p>
-            <ul>
-              <li data-i18n="f9.li1">守住拿永久加成的灯塔徽章，七枚叠加、最高 20 级</li>
-              <li data-i18n="f9.li2">越往后的波次、越后面的夜，精英影怪越多</li>
-            </ul>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="shot"><img src="assets/shots/raid.jpg" data-en-src="assets/shots/en/raid.jpg" alt="影潮来袭：三只狂暴的首领一起来，小飞机放出灯火齐射" data-i18n-alt="shot.raid" loading="lazy" width="1280" height="720"></div>
-          <div>
-            <h3 data-i18n="f5.h3">影潮来袭</h3>
-            <p data-i18n="f5.p">只要街上还亮着灯，鬼影就会不定时来围攻：几只首领一起来、一出场就狂暴，各种异常状态一起放。</p>
-            <ul>
-              <li data-i18n="f5.li1">守住拿 3 倍碎片，还有机会掉大招残片</li>
-              <li data-i18n="f5.li2">守不住，这条街就灭灯；也可以花钻石开保护结界挡一次</li>
-            </ul>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="shot"><img src="assets/shots/ult.jpg" data-en-src="assets/shots/en/ult.jpg" alt="大招：光束横扫，影怪头上飘伤害数字" data-i18n-alt="shot.ult" loading="lazy" width="1280" height="720"></div>
-          <div>
-            <h3 data-i18n="f6.h3">四款大招 · 暴击格挡</h3>
-            <p data-i18n="f6.p">灯火齐射、光束横扫、震退冲击波、流星灯雨，每局带一款，冷却 20 秒、按下立刻放出去；打败周末副本「影巢」的首领掉残片，用来解锁和升级。</p>
-            <ul>
-              <li data-i18n="f6.li1">打中影怪头上飘伤害数字，还会暴击</li>
-              <li data-i18n="f6.li2">精英会闪避（MISS）、会格挡，首领会放黑暗、迟缓、卡弹、灯火摇曳</li>
-            </ul>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="shot"><img src="assets/shots/02-boss.jpg" data-en-src="assets/shots/en/boss.jpg" alt="战斗：小飞机迎战影怪首领" data-i18n-alt="shot.boss" loading="lazy" width="1280" height="720"></div>
-          <div>
-            <h3 data-i18n="f1.h3">开飞机，守灯塔</h3>
-            <p data-i18n="f1.p">左手摇杆、右手按住开火（也能开自动射击，只管移动），三波影怪一局大约一分半钟。</p>
-            <ul>
-              <li data-i18n="f1.li1">十多种影怪：咬灯塔的、撞灯塔的、拆房子的、从海里扑上来的、会召唤小怪的首领……</li>
-              <li data-i18n="f1.li2">灯塔的 5 格灯火全灭就输，房子被拆了回镇上再修</li>
-            </ul>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="shot"><img src="assets/shots/06-ahe.jpg" data-en-src="assets/shots/en/ahe.jpg" alt="小镇：救回来的居民在街上" data-i18n-alt="shot.ahe" loading="lazy" width="1280" height="720"></div>
-          <div>
-            <h3 data-i18n="f2.h3">救回居民，重建小镇</h3>
-            <p data-i18n="f2.p">居民被困在废墟里，飞过去按住救援键把他们救出来；帮他们把家修好，看着热汤铺开张、长明灯亮起、集市挂满灯笼、风车重新转起来。</p>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="shot"><img src="assets/shots/07-xiaoman.jpg" data-en-src="assets/shots/en/fogbridge.jpg" alt="雾桥街" data-i18n-alt="shot.fog" loading="lazy" width="1280" height="720"></div>
-          <div>
-            <h3 data-i18n="f3.h3">两座小镇，九个街区</h3>
-            <p data-i18n="f3.p">灯塔湾、雾桥街、集市街、坡上人家、风车田，还有对岸潮汐港的渔港码头、盐田、船坞、海蚀洞。手绘的夜色港湾、石桥、集市、山坡、麦田和盐田船坞，一群拟人小动物居民，配上原创音乐和音效。</p>
-          </div>
-        </article>
-        <article class="feature">
-          <div class="shot"><img src="assets/shots/hangar.jpg" data-en-src="assets/shots/en/hangar.jpg" alt="机库：升级弹头、引擎、减震、绞盘" data-i18n-alt="shot.hangar" loading="lazy" width="1280" height="720"></div>
-          <div>
-            <h3 data-i18n="f4.h3">机库升级 · 居民补给</h3>
-            <p data-i18n="f4.p">用守夜赢来的灯火碎片，升级弹头、引擎、减震和绞盘；居民的店开张以后，出战前还能买补给：热汤护住灯塔、长明灯芯加快射速、麦饼让子弹更有力。</p>
-          </div>
-        </article>
-      </div>
-
-      <div class="gallery" aria-label="更多游戏截图" data-i18n-label="gallery.label">
-        <!-- 祈愿 / VIP 实机截图（11-22 阿灯重截，换掉右下角 v6.7.0 的旧图）：versionCode 61 / 6.8.1，BlueStacks Pie64_3（127.0.0.1:5585），右下角 v6.8.1。
-             中文：docs/qa/site681-live/s681-03.png（祈愿页）/ s681-02.png（VIP 页签）；英文：同机切 English 后 s681-e04.png（祈愿页）/ s681-e03.png（VIP 页签）。
-             均 1600×900 → 1280×720（quality 85），文件名沿用 *-67.jpg 不改，免得动引用。
-             祈愿说明按合规口径同时写「随机」和「概率公示在哪」 -->
-        <div class="shot"><img src="assets/shots/wish-67.jpg" data-en-src="assets/shots/en/wish-67.jpg" alt="华丽祈愿页（随机获得）：典藏皮肤「凤羽极光」，抽卡按钮旁有「概率公示」" data-i18n-alt="shot.wish67" loading="lazy" width="1280" height="720"></div>
-        <div class="shot"><img src="assets/shots/vip-67.jpg" data-en-src="assets/shots/en/vip-67.jpg" alt="商城 VIP 页签：灯火月卡、灯塔基金" data-i18n-alt="shot.vip67" loading="lazy" width="1280" height="720"></div>
-        <div class="shot"><img src="assets/shots/tide-town.jpg" data-en-src="assets/shots/en/tide-town.jpg" alt="潮汐港：船坞亮起灯" data-i18n-alt="shot.g5" loading="lazy" width="1280" height="720"></div>
-        <div class="shot"><img src="assets/shots/turbulence.jpg" data-en-src="assets/shots/en/turbulence.jpg" alt="第 15 夜起高难度：乱流让方向全反" data-i18n-alt="shot.g6" loading="lazy" width="1280" height="720"></div>
-        <div class="shot"><img src="assets/shots/badges.jpg" data-en-src="assets/shots/en/badges.jpg" alt="灯塔徽章：永久加成" data-i18n-alt="shot.g7" loading="lazy" width="1280" height="720"></div>
-        <div class="shot"><img src="assets/shots/crit.jpg" data-en-src="assets/shots/en/crit.jpg" alt="暴击、格挡和 MISS" data-i18n-alt="shot.g1" loading="lazy" width="1280" height="720"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="download">
-    <div class="wrap">
-      <p class="kicker" data-i18n="dl.kicker">下载</p>
-      <!-- 11-22 老板选 A（官网只讲 Google Play）：删安装包卡后只剩一种方式，下载段标题 dl.h2 和导语 dl.lead 中英一起删 -->
-
-      <div class="downloads">
-        <div class="dl">
-          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffcf6e" d="M4.6 2.3 13.9 12l-9.3 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1Zm10.4 10.9 2.3 2.4-10.4 6c-.3.2-.6.2-.9.2l9-8.6Zm4.2-3.3 2.2 1.3c.8.5.8 1.6 0 2.1l-2.2 1.3-2.6-2.4 2.6-2.3ZM6.9 1.6c.3 0 .6.1.9.2l10.4 6-2.3 2.4-9-8.6Z"/></svg>Google Play</h3>
-          <p data-i18n="dl.playP">在 Google Play 搜「最后一盏灯」，或点下面的按钮。自动更新，换手机也方便。</p>
-          <div><a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.lastlamp.game&amp;utm_source=website&amp;utm_medium=referral&amp;utm_campaign=v690&amp;utm_content=download" data-i18n="dl.playBtn">去 Google Play 下载</a></div>
-        </div>
-        <!-- 11-22 老板选 A（官网只讲 Google Play）：第 2 张安装包卡整张删（小标题、说明句、版本信息、Google Play 按钮、二维码、隐藏的校验码行），
-             连同页尾的复制校验码脚本和英文对照；download/ 下的旧安装包也已删（11-22 老板选 A）。要恢复从官网仓库 git 历史取回 -->
-      </div>
-
-      <p class="note" data-i18n="dl.note"><b>没有 Google 服务的手机也能玩。</b>这类手机上底部的小横幅广告可能加载不出来，也用不了 Google Play 排行榜，游戏本身完全不受影响。</p>
-    </div>
-  </section>
-
-  <section id="install">
-    <div class="wrap">
-      <p class="kicker" data-i18n="in.kicker">安装教程</p>
-      <!-- 11-22 老板定（选 A）：安装步骤整段（标题 in.h2、导语 in.lead、步骤 s1~s4）中英文一起删；
-           11-22 第 2 次（老板选 A「只走 Google Play 下载，不留任何 APK 直装说法，拿不准的句子直接删」）：
-           品牌提示 b1~b4（纯净模式 / 安装未知应用 = 直装步骤）、q1/a1（解析包失败 = 直装报错）整条删；
-           a3 删「回到本页下载新的 APK…覆盖」、a4 删 SHA-256 核对句；中英文一起改。要恢复从官网仓库 git 历史取回。
-           .steps / .mock / .brands 样式留着没删（只是样式） -->
-
-      <div class="faq">
-        <details>
-          <summary data-i18n="q2">提示“应用未安装”或“与已安装的应用冲突”</summary>
-          <p data-i18n="a2">请从 Google Play 安装和更新。出现这个提示，通常是手机里装过别处下载的“最后一盏灯”，或者装的是更新的版本（不能用旧版覆盖新版）。前一种要先卸载旧的再装——注意卸载会清掉手机上的游戏进度。</p>
-        </details>
-        <details>
-          <summary data-i18n="q3">以后怎么更新？进度会不会丢？</summary>
-          <p data-i18n="a3">请从 Google Play 安装和更新，更新后进度保留。</p>
-        </details>
-        <details>
-          <summary data-i18n="q4">安装包安全吗？</summary>
-          <p data-i18n="a4">请从 Google Play 安装和更新，不要从别的网站下载。</p>
-        </details>
-        <details>
-          <summary data-i18n="q5">游戏需要哪些权限？</summary>
-          <!-- 第 5 问：权限句 = 合规 M-4 / E-4 原文（统计关联应用实例 ID，算假名化，不能说成不带任何标识）；
-               商城句按 M-3，但 versionCode 55 起真钱还能买灯火月卡、灯塔基金、节日小礼包，「真钱只买钻石」已不成立，改照隐私政策第 4 条（小规已判过）的说法 -->
-          <p data-i18n="a5">用到网络（广告、Google Play 排行榜和云端存档、购买、游戏统计、下载内容更新要用）和广告 ID（Google 广告要用）。游戏统计不含姓名、邮箱这类个人信息。商城有可选的应用内购买，通过 Google Play 结算：真钱能买钻石、灯火月卡、灯塔基金和节日限时小礼包；幸运盒、华丽祈愿、复活牌、VIP 月卡这些用钻石或灯愿券换。幸运盒和华丽祈愿是随机获得，每件物品的机会都在游戏内公示（幸运盒在商城、祈愿在「概率公示」页，也可以看本站的<a href="wish-odds.html">祈愿概率公示</a>），买之前就能看到。不读通讯录、相册、位置，也不需要注册账号；游戏进度存在你的手机里，登录 Google Play 游戏后还会存到它的云端存档，换手机也能找回。详见<a href="lastlamp/privacy.html">隐私政策</a>。</p>
-        </details>
-        <details>
-          <summary data-i18n="q6">游戏有英文吗？怎么切换？</summary>
-          <p data-i18n="a6">有，最新版支持中文和英文。第一次打开会跟着手机语言：中文手机显示中文，其他语言的手机显示英文。想换的话，在开始画面左下角点“中文 / English”。</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="wrap">
-      <p class="kicker" data-i18n="ab.kicker">关于我们</p>
-      <div class="studio">
-        <img class="banner" src="assets/brand/banner.webp" alt="森澜岛游戏 · 用心造世界，让快乐生生不息" data-i18n-alt="ab.bannerAlt" width="1600" height="608" loading="lazy">
-        <div class="about">
-          <div>
-            <p data-i18n="ab.p">森澜岛游戏是一个独立游戏开发者，做温暖、耐玩、一个人也能慢慢玩下去的小游戏。用心造世界，让快乐生生不息。有问题或建议，请通过 Google Play 商店页面里的“开发者联系方式”给我们发邮件。</p>
-            <!-- 合规 M-6：banner 是品牌插画，不是游戏画面 -->
-            <p class="art-note" data-i18n="ab.artNote">（配图为宣传插画）</p>
-          </div>
-          <div class="links">
-            <a class="btn btn-line" href="https://play.google.com/store/apps/details?id=com.lastlamp.game&amp;utm_source=website&amp;utm_medium=referral&amp;utm_campaign=v690&amp;utm_content=about" data-i18n="ab.play">Google Play 商店页</a>
-            <a class="btn btn-line" href="lastlamp/privacy.html" data-i18n="ab.privacy">隐私政策</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+</section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <!-- 页脚：合规 S-4 / E-6（分级 + Google Play 商标说明）；祈愿概率公示入口 -->
-    <span class="mark"><img src="assets/brand/logo-round.webp" alt="森澜岛游戏" width="56" height="56" loading="lazy"><span data-i18n="ft.copy">© 2026 森澜岛游戏 · 最后一盏灯 The Last Lamp · 内容分级以 Google Play 商店页显示为准 · Google Play 是 Google LLC 的商标。</span></span>
-    <span><a href="wish-odds.html">祈愿概率公示 · Wish Odds</a> · <a href="lastlamp/privacy.html">隐私政策 · Privacy Policy</a></span>
+<footer id="contact">
+  <div class="links">
+    <a href="mailto:perngj88@gmail.com"><span class="l-zh">联系我们</span><span class="l-en">Contact</span></a>
+    <a href="https://nickooi.github.io/lastlamp/privacy.html"><span class="l-zh">最后一盏灯 隐私政策</span><span class="l-en">The Last Lamp · Privacy</span></a>
+    <a href="https://hordebane.github.io/privacy.html"><span class="l-zh">万魔狩 隐私政策</span><span class="l-en">Hordebane · Privacy</span></a>
   </div>
+  <div>© <span class="l-zh">森澜岛游戏</span><span class="l-en">Senlan Island Games</span></div>
 </footer>
 
 <script>
-  // 中文 / English：中文写在网页里，英文在这张表里（键 = 元素上的 data-i18n）。没开脚本时就是中文页。
-  // 11-22 老板选 A（官网只讲 Google Play）：安装包卡删了，原来给英文版本信息用的版本常量一起删（只有 dl.meta 用它）
-  var EN = {
-    'meta.title': 'The Last Lamp · 森澜岛游戏',
-    'meta.desc': 'The Last Lamp 6.9.0 is out: new hit sparks and lighthouse beam, plus a new Reduce motion setting. Fly a little biplane to guard the seaside lighthouse from the shadows that come every night. Free on Google Play.',
-    'nav.label': 'Page navigation',
-    'nav.game': 'Game',
-    'nav.download': 'Download',
-    'nav.install': 'Install', // 手机上顶栏放得下
-    'nav.privacy': 'Privacy',
-    'hero.logoAlt': 'The Last Lamp',
-    'hero.newsTag': '6.9.0 OUT NOW',
-    // 11-22：同中文横幅（宣传图 A 标语 + Play 6.8 版本说明 v7.1 英文第 3 条原句）；祈愿仍保留小规 E-1 必须的「random」和「概率在哪看」；不比旧句长（英文 390 首屏要放得下下载按钮）
-    'hero.news': 'Christmas Week, Dec 21–27: the limited stage Christmas Eve Watch, and all three pieces of the limited Snowbell skin free to collect. On Dec 24–25 the town dresses up for Christmas, and on Christmas Day you can claim a Stocking with the Snowbell plane body.',
-    'hero.h1': 'Fly a little biplane, guard the seaside lighthouse from the shadows that come every night, and relight the town one lamp at a time.',
-    'hero.chip1': 'Android 8.0 or later',
-    'hero.chip2': 'Free to download · Contains ads · Optional in-app purchases (includes random items)',
-    'hero.chip3': 'Single-player · Plays offline',
-    'hero.chip4': 'Landscape · English / 中文',
-    'hero.play': 'Get it on Google Play',
-    'hero.artNote': 'Background image: promotional illustration.', // 11-16 小规逐字原句（小智定），中文「首屏背景为宣传插画」不动
-    'game.kicker': 'The game',
-    'game.h2': 'Guard the town’s last lamp',
-    'game.lead': 'Every night, shadows come in from the sea. Only the lighthouse still shines in this little seaside town. Take off in your biplane to guard it, rebuild the wrecked homes and bring the townsfolk back one by one.',
-    'game.shotsNote': 'In-game screenshots (except images marked as illustrations).', // 合规 E-5
-    // 6.9.0 卡（f15）：8 条一字不改照抄游戏里 lines.en.js versionNotes['6.9.0']（0e4c56c4）
-    'shot.promo690': '6.9 promo image: in the lighthouse beam, the biplane hits a shadow with the new hit sparks',
-    'f15.h3': 'What\'s new<span class="new">6.9.0</span>',
-    'f15.li1': 'New hit sparks make your hits easier to see.',
-    'f15.li2': 'The lighthouse beam has a new look with drifting motes of light; VIP beams shine brighter.',
-    'f15.li3': 'The boss area-attack warning has a new look with no rapid flashing; with Reduce motion on, it stays still.',
-    'f15.li4': 'New "Reduce motion" setting (also follows "Remove animations"): no shake, softer flashes, instant box results.',
-    'f15.li5': 'New content tells you when it\'s ready and switches in at the title screen. No reinstall needed.',
-    'f15.li6': 'Support emails now include your 3 latest order numbers.',
-    'f15.li7': 'Restoring from the cloud won\'t lower your wish guarantee count.',
-    'f15.li8': 'Fixed: the town sound button could show the wrong state.',
-    // 6.8.1 卡（f14）：照 Play 6.8 版本说明 v7.1 英文第 3、4 条
-    'shot.promo681': '6.8 promo image: in one circle of lamplight, the biplane fights shadows beside the lighthouse (in-game footage)',
-    'f14.h3': 'The dark is vast. One lamp is enough.',
-    'f14.p': 'New Settings (town gear): music and sound switches, privacy policy, contact us, delete local data.',
-    'f14.li1': 'Fix: Contact Us opens your email app',
-    'f14.li2': 'Fix: no daily login pop-up while Settings is open',
-    // f13 三条照抄 Play 版本说明英文终版（versionCode 55，同上方中文注释），一字不改
-    'shot.promo67': 'Promotional illustration: villagers on their own little craft fly with the biplane past the seaside lighthouse',
-    'promo.tag': 'Promotional illustration',
-    'f13.h3': 'Spectacular Wishes · Lighthouse Fund · Lamplight Monthly Card',
-    'f13.p': 'Spectacular Wishes: random draws for plane skins, trails and more; orbits and titles are not drawn, they come from the Stardust shop or wish milestones. Odds and the guarantee rule are on the Odds page, shown before you pull',
-    'f13.li1': 'Lighthouse Fund (Google Play purchase): 1,500 Diamonds paid out at nights 10/15/20/25/30, once per save',
-    'f13.li2': 'Lamplight Monthly Card (Google Play purchase): 300 Diamonds and 30 days of VIP now, then 20 Diamonds for each day you log in over 30 days. No renewal',
-    'f13.odds': '<a href="wish-odds.html#en">See the Wish odds (every tier, guaranteed by wish 60)</a>',
-    'f13.tw': '<a href="wish-odds.html#en">Wish and Lucky Box odds</a> · Chance-based items: a purchase does not guarantee any specific item.',
-    'f13.note': 'Image: promotional illustration',
-    'shot.embers': 'Embers: four kinds drifting over the battle',
-    'f10.h3': 'Keep moving · Combos · Embers',
-    'f10.p': 'Shadows no longer come only from the right: they dive from the sky and leap from the sea, and staying put too long gets you ambushed; arrows at the screen edge show where they come from. Keep hitting and your shots burn hotter (gold, blue, white-hot); fly through a fallen ember for 8 seconds of special fire.',
-    'f10.li1': 'Four embers: Skipping Stone, Boomerang Lamp, Chain Light, Trident Fire',
-    'f10.li2': 'Helpers: the lighthouse pulse pushes shadows back, lit streetlamps zap house-wreckers, and the night gets lighter after two losses',
-    'shot.foes': 'Shadows: the Lamp Thief flees with a flame, the Ember Eater lunges at an ember',
-    'f11.h3': 'Nine shadow types',
-    'f11.p': 'A taste from night 8, in force from night 15: Prank and Imp Shades pester your plane, the Mirror Shade deflects shots, the Decoy splits into fakes, the Ember Eater steals your embers, the Douser leaves a cold mist, the Lamp Thief runs off with a flame, the Fog Weaver spins a bullet-eating wall and the Nest hatches shades on a rooftop.',
-    'f11.li1': 'Every one has a counter: wait for the mirror to turn, spot the bright-eyed real one, chase the thief down',
-    'f11.li2': 'Each weekend dungeon theme pairs two of them',
-    'shot.fogwall': 'The Fog Weaver raises a wall that swallows bullets',
-    'f12.h3': 'Hull · Fuel',
-    'f12.p': 'Getting hit wears down your hull, and when it runs out the lighthouse loses a flame: elites spit shadow shots and bosses slam a wide area, so dodge the warnings. Fuel in the shop refills it automatically below the level you set; the first can is free.',
-    'f12.li1': 'A “This battle” row on the results: combo, embers, spit dodged',
-    'f12.li2': 'Sweep, idle rewards, reminders and a Best Combo leaderboard',
-    'shot.tide': 'Tide Harbor: the biplane takes on the Tide Boss',
-    'f7.h3': 'Tide Harbor',
-    'f7.p': 'Across the bay lies a second town: Fishing Wharf, Salt Flats, Shipyard and Sea Caves, with four new villagers to rescue. The tide rises and falls: skim the water at high tide and the waves slow you down; at low tide, villagers may be stranded on the rocks.',
-    'f7.li1': 'Tide Harbor shadows: Surge Shades leap out of the sea, Salt Shades grow crusts and Anchor Shades drag you down on a chain',
-    'f7.li2': 'The Tide Boss grows at high tide and bares its glowing core at low tide',
-    'shot.weather': 'Storm: lightning strikes where the warning rings appear',
-    'f8.h3': 'Wild weather · Hard mode',
-    'f8.p': 'From night 4 the sky can turn on you: downpours cut your range, storms drop lightning (dodge the warning rings, or lure shadows into them), hail slows you down and cold snaps send shadows sliding faster.',
-    'f8.li1': 'From night 15: turbulence reverses your controls, and four kinds of Silence stop you firing',
-    'f8.li2': 'Train resistances in the hangar and bring weather potions',
-    'shot.dungeon': 'Choosing the weekend Calamity Dungeon',
-    'f9.h3': 'Weekend Calamity Dungeon',
-    'f9.p': 'Every weekend a calamity-level dungeon opens, with one of seven themes each week: swarms of bosses, traps everywhere and the theme’s weather all battle long.',
-    'f9.li1': 'Hold it to earn lighthouse badges with permanent bonuses: seven of them, up to level 20',
-    'f9.li2': 'More elite shades in later waves and later nights',
-    'shot.raid': 'Shadow Raid: three enraged bosses at once, and the biplane fires a Lantern Volley',
-    'f5.h3': 'Shadow Raids',
-    'f5.p': 'As long as a street’s lights are on, shadows may besiege it at any time: several bosses at once, enraged from the start and casting every curse.',
-    'f5.li1': 'Hold it for triple shards and a chance of ultimate shards',
-    'f5.li2': 'Fail and the street’s lights go out, unless you raise a Diamond barrier',
-    'shot.ult': 'Ultimate: Beam Sweep, with damage numbers over the shadows',
-    'f6.h3': '4 ultimates · Crits and blocks',
-    'f6.p': 'Lantern Volley, Beam Sweep, Shock Nova and Meteor Rain. Bring one per battle: a 20-second cooldown, and it fires the moment you tap. Unlock and upgrade them with shards from the bosses of the weekend dungeon, Shadow Nest.',
-    'f6.li1': 'Damage numbers float over the shadows, with critical hits',
-    'f6.li2': 'Elites dodge (MISS) and block; bosses curse you with Darkness, Snare, Jam and Flicker',
-    'shot.boss': 'Battle: the biplane takes on the Shadow Boss',
-    'f1.h3': 'Fly the plane, guard the lighthouse',
-    'f1.p': 'Joystick in one hand, hold fire with the other (or turn on auto-fire and just steer). Three waves of shadows, about a minute and a half per battle.',
-    'f1.li1': 'More than a dozen kinds of shadows: ones that gnaw the lighthouse, ram it, wreck houses or leap out of the sea, bosses that summon more…',
-    'f1.li2': 'Lose all five lighthouse flames and the night is lost; wrecked houses can be repaired back in town',
-    'shot.ahe': 'Town: a rescued resident chatting on the street',
-    'f2.h3': 'Rescue the townsfolk, rebuild the town',
-    'f2.p': 'Residents are trapped in the ruins: fly over and hold the rescue button to bring them out. Help rebuild their homes and watch the soup shop open, the Eternal Lamp shine, the market fill with lanterns and the windmill turn again.',
-    'shot.fog': 'Fog Bridge',
-    'f3.h3': 'Two towns, nine districts',
-    'f3.p': 'Lighthouse Bay, Fog Bridge, Market Street, Hillside Homes and Windmill Fields, plus Fishing Wharf, Salt Flats, Shipyard and Sea Caves in Tide Harbor across the bay. Hand-painted night harbours, bridges, markets, hills, fields and salt flats, a cast of animal townsfolk, and original music and sound.',
-    'shot.hangar': 'Hangar: upgrade the warhead, engine, shock absorbers and winch',
-    'f4.h3': 'Hangar upgrades · Resident supplies',
-    'f4.p': 'Spend the lamp shards you win to upgrade your warhead, engine, shock absorbers and winch. Once residents reopen their shops, buy supplies before a battle: hot soup shields the lighthouse, an everlasting wick speeds up your guns and a wheat bun makes every bullet hit harder.',
-    'gallery.label': 'More screenshots',
-    'shot.wish67': 'Spectacular Wishes page (random rewards): the Treasure skin Phoenix Aurora, with the "Odds" button next to the wish buttons',
-    'shot.vip67': 'Shop, VIP tab: Lamplight Monthly Card and Lighthouse Fund',
-    'shot.g1': 'Critical hits, blocks and MISS',
-    'shot.g5': 'Tide Harbor: the shipyard lit up',
-    'shot.g6': 'From night 15: turbulence reverses your controls',
-    'shot.g7': 'Lighthouse badges with permanent bonuses',
-    'dl.kicker': 'Download',
-    'dl.playP': 'Search “The Last Lamp” on Google Play, or tap the button below. Updates arrive automatically, and moving to a new phone is easy.',
-    'dl.playBtn': 'Get it on Google Play',
-    'dl.note': '<b>Works on phones without Google services too.</b> On these phones the small banner ad may not load and the Google Play leaderboards aren’t available; the game itself is not affected at all.',
-    'in.kicker': 'Install guide',
-    // 11-22 老板定（选 A）：in.h2 / in.lead / s1~s4（安装步骤段）中英文一起删；第 2 次再删 b1~b4、q1/a1，改 a3 / a4 / q4（同中文注释）
-    'q2': 'It says “App not installed” or that it conflicts with an existing app',
-    'a2': 'Please install and update the game through Google Play. This message usually means a copy of The Last Lamp from somewhere else is installed, or the installed version is newer (you can’t install an older version over a newer one). In the first case, uninstall the old copy first — note that uninstalling clears the game progress on the phone.',
-    'q3': 'How do I update? Will I lose my progress?',
-    'a3': 'Please install and update through Google Play; your progress stays after updating.',
-    'q4': 'Is the install package safe?',
-    'a4': 'Please install and update through Google Play, and don’t download it from other websites.',
-    'q5': 'What permissions does the game need?',
-    // 第 5 问：权限句 = 合规 E-4 原文；商城句同中文（照隐私政策第 4 条，versionCode 55 起真钱不只买 Diamonds）
-    'a5': 'Network access (for ads, Google Play leaderboards and cloud save, purchases, gameplay statistics and content updates) and the advertising ID (for Google ads). Gameplay statistics don’t include your name or email. The shop has optional in-app purchases, paid through Google Play: real money buys Diamonds, the Lamplight Monthly Card, the Lighthouse Fund and small limited-time holiday packs; Lucky Boxes, Spectacular Wishes, Revive Cards, the VIP Pass and so on are paid with Diamonds or Wish Tickets. Lucky Boxes and Spectacular Wishes give random items, and the chance of every item is shown in the game before you buy (Lucky Boxes in the shop, Wishes on the Odds page; see also our <a href="wish-odds.html#en">Wish odds</a> page). It doesn’t read your contacts, photos or location, and needs no account; your progress is saved on your phone, and also in Google Play Games cloud save when you’re signed in, so it comes back on a new phone. See the <a href="lastlamp/privacy.html">Privacy Policy</a> for details.',
-    'q6': 'Is the game in English? How do I switch?',
-    'a6': 'Yes, the latest version is in both Chinese and English. The first time you open it, it follows your phone’s language: Chinese phones show Chinese, every other language shows English. To switch, tap “中文 / English” at the bottom left of the title screen.',
-    'ab.kicker': 'About us',
-    'ab.bannerAlt': '森澜岛游戏 · Crafting worlds with heart, so joy keeps growing',
-    'ab.p': '森澜岛游戏 is an independent game developer making warm, easygoing games you can enjoy at your own pace, even on your own. Crafting worlds with heart, so joy keeps growing. Questions or ideas? Email us through the “Developer contact” section on our Google Play page.',
-    'ab.artNote': '(Image: illustration.)',
-    'ab.play': 'Google Play page',
-    'ab.privacy': 'Privacy policy',
-    'ft.copy': '© 2026 森澜岛游戏 · 最后一盏灯 The Last Lamp · Content rating: see Google Play · Google Play is a trademark of Google LLC.' // 合规 E-6
+/* 第一屏的小动静：星星、月光在海面上的碎光、跟着鼠标的一点点远近层次。都很轻；系统开了「减少动态」时不动。 */
+(function () {
+  'use strict';
+  var scene = document.querySelector('.scene'), hero = document.querySelector('.hero'), nav = document.querySelector('.nav');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TITLES = { zh: '森澜岛游戏 · Senlan Island Games', en: 'Senlan Island Games' };
+  function setLang(l) {
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+    document.title = TITLES[l];
+    try { localStorage.setItem('senlan_lang', l); } catch (e) {}
+  }
+  document.title = TITLES[document.documentElement.getAttribute('data-lang')] || TITLES.zh;
+  document.querySelector('.lang').addEventListener('click', function () { setLang(document.documentElement.getAttribute('data-lang') === 'zh' ? 'en' : 'zh'); });
+  var SKY = { stars: 26, glints: 16, moonX: 25.3, horizon: 62.7 };   // 月亮中心和海平线在画面里的位置（百分比）
+
+  function seeded(n) { var x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); }
+  function dot(cls, left, top, delay, dur) {
+    var i = document.createElement('i');
+    i.className = 'layer ' + cls;
+    i.style.left = left + '%'; i.style.top = top + '%';
+    i.style.animationDelay = (-delay) + 's'; i.style.animationDuration = dur + 's';
+    scene.insertBefore(i, scene.querySelector('.cloud'));
+  }
+  for (var s = 0; s < SKY.stars; s++) dot('star', seeded(s + 1) * 100, seeded(s + 50) * (SKY.horizon - 8), seeded(s + 90) * 4, 3 + seeded(s + 7) * 3);
+  for (var g = 0; g < SKY.glints; g++) {
+    var down = seeded(g + 200);                                   // 越靠近岸边，碎光散得越开
+    dot('glint', SKY.moonX - 1 + (seeded(g + 300) - 0.5) * (4 + down * 14), SKY.horizon + 1.5 + down * 26, seeded(g + 400) * 3.2, 2.4 + seeded(g + 500) * 2);
   }
 
-  var KEY = 'site.lang'
-  var cur = 'zh'
-  var zhTitle = document.title
-  var zhDesc = document.querySelector('meta[name="description"]').getAttribute('content')
-
-  /** 这次用哪种：?lang= → 访客点过的 → 浏览器语言（zh 开头中文，其他英文） */
-  function pick () {
-    var q = new URLSearchParams(location.search).get('lang')
-    if (q === 'en' || q === 'zh') return q
-    try { var s = localStorage.getItem(KEY); if (s === 'en' || s === 'zh') return s } catch (e) { /* 隐私模式读不到，按浏览器语言 */ }
-    var l = (navigator.languages && navigator.languages[0]) || navigator.language || ''
-    return /^zh/i.test(l) ? 'zh' : 'en'
+  // 滚到才浮出来
+  var items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) { items.forEach(function (n) { n.classList.add('in'); }); }
+  else {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.15 });
+    items.forEach(function (n) { io.observe(n); });
   }
+  window.addEventListener('scroll', function () { nav.classList.toggle('solid', window.scrollY > 40); }, { passive: true });
+  if (reduce) return;
 
-  /** 整页换成某种语言；第一次换走中文时把网页里原来的中文记在元素上，换回来时用 */
-  function apply (lang) {
-    var en = lang === 'en'
-    cur = en ? 'en' : 'zh'
-    document.documentElement.lang = en ? 'en' : 'zh-CN'
-    document.title = en ? EN['meta.title'] : zhTitle
-    document.querySelector('meta[name="description"]').setAttribute('content', en ? EN['meta.desc'] : zhDesc)
-    document.querySelectorAll('[data-i18n]').forEach(function (n) {
-      var k = n.getAttribute('data-i18n')
-      if (!(k in EN)) return
-      if (n._zh === undefined) n._zh = n.innerHTML
-      n.innerHTML = en ? EN[k] : n._zh
-    })
-    document.querySelectorAll('[data-i18n-alt]').forEach(function (n) {
-      if (n._zhAlt === undefined) n._zhAlt = n.alt
-      n.alt = en ? EN[n.getAttribute('data-i18n-alt')] : n._zhAlt
-    })
-    document.querySelectorAll('[data-i18n-label]').forEach(function (n) {
-      if (n._zhLabel === undefined) n._zhLabel = n.getAttribute('aria-label')
-      n.setAttribute('aria-label', en ? EN[n.getAttribute('data-i18n-label')] : n._zhLabel)
-    })
-    document.querySelectorAll('[data-en-src]').forEach(function (n) {
-      if (n._zhSrc === undefined) n._zhSrc = n.getAttribute('src')
-      n.setAttribute('src', en ? n.getAttribute('data-en-src') : n._zhSrc)
-    })
-    document.querySelectorAll('.lang-switch button').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === cur))
-    })
+  // 远近层次：鼠标往哪边，近的层多挪一点、远的层少挪一点；云和浪自己在动，所以挪的是外面那层的 translate。
+  var deep = scene.querySelectorAll('[data-depth]'), tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+  function step() {
+    raf = 0;
+    cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+    deep.forEach(function (n) { var d = +n.dataset.depth; n.style.translate = (cx * d * -1.4).toFixed(3) + '% ' + (cy * d * -0.9).toFixed(3) + '%'; });
+    if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002) raf = requestAnimationFrame(step);
   }
-
-  document.querySelectorAll('.lang-switch button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var lang = b.getAttribute('data-lang')
-      try { localStorage.setItem(KEY, lang) } catch (e) { /* 记不住就只换这一次 */ }
-      apply(lang)
-    })
-  })
-  if (pick() === 'en') apply('en')
+  hero.addEventListener('pointermove', function (e) {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    var r = hero.getBoundingClientRect();
+    tx = (e.clientX - r.left) / r.width - 0.5; ty = (e.clientY - r.top) / r.height - 0.5;
+    if (!raf) raf = requestAnimationFrame(step);
+  });
+})();
 </script>
-<script id="xmas-snow-js">
-  // 12-06 圣诞小雪（业主定，挂到 12-27）。撤：把 XMAS_SNOW 改成 false（或删掉这段 + .xmas-snow 那个 div 和样式），再把 .hero-art .bg 的两处 url 改成 assets/normal/hero.jpg、hero-sm.jpg。
-  // 只在首屏（.hero-art 里）；电脑 22 片、手机 10 片；每片落一趟 18～30 秒；系统开了“减少动态效果”就不下。
-  ;(function () {
-    var XMAS_SNOW = true
-    var box = document.querySelector('.hero-art .xmas-snow')
-    if (!XMAS_SNOW || !box) return
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    var small = Math.min(window.innerWidth || 9999, (window.screen && screen.width) || 9999) <= 560 // 手机：按屏幕宽或窗口宽，取小的
-    var N = small ? 10 : 22
-    function fall () { box.style.setProperty('--fall', (box.clientHeight + 80) + 'px') }
-    fall(); window.addEventListener('resize', fall, { passive: true })
-    for (var i = 0; i < N; i++) {
-      var near = i % 5 === 0 // 每 5 片有 1 片大一点、近一点
-      var size = Math.round(near ? 15 + Math.random() * 6 : 7 + Math.random() * 6)
-      var dur = (near ? 18 : 22) + Math.random() * 8
-      var im = document.createElement('img')
-      im.src = 'assets/xmas/snow_0' + (i % 4) + '.png'
-      im.alt = ''
-      im.width = im.height = size
-      im.style.left = (Math.random() * 100).toFixed(1) + '%'
-      im.style.opacity = (near ? 0.85 : 0.5 + Math.random() * 0.3).toFixed(2)
-      im.style.animationDuration = dur.toFixed(1) + 's'
-      im.style.animationDelay = (-Math.random() * dur).toFixed(1) + 's' // 一开始就散在画面里，不是一起从顶上落
-      im.style.setProperty('--sway', Math.round(Math.random() * 70 - 35) + 'px')
-      im.style.setProperty('--rot', Math.round((Math.random() < 0.5 ? -1 : 1) * (90 + Math.random() * 180)) + 'deg')
-      box.appendChild(im)
-    }
-  })()
+<script>
+/* 分享按钮：小窗打开 Facebook 的分享页（不加载 Facebook 的程序）；专页网址填在 #fb-page 的 data-page 里，没填就不显示。 */
+(function () {
+  var s = document.getElementById("fb-share"), p = document.getElementById("fb-page");
+  if (s) s.addEventListener("click", function (e) { var w = window.open(s.href, "fbshare", "width=620,height=540,noopener"); if (w) e.preventDefault(); });
+  if (p && p.getAttribute("data-page")) { p.href = p.getAttribute("data-page"); p.hidden = false; }
+})();
 </script>
-<script id="fx-js">
-  // ===== 11-16 特效改版（见 head 里的说明）：进度条、滚动进场、卡片光斑、首屏柔光和火星粒子。只动样式类和装饰层，不碰文字 / 链接 =====
-  ;(function () {
-    var root = document.documentElement
-    var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)
-    if (reduce) return // 减少动态效果：全部不开，页面保持静态（head 里也没加 html.fx，内容不会被藏）
-
-    // 顶部进度条：滚动时按页面进度伸长；首屏视差：背景下沉滚动距离的 PARALLAX 倍（只在首屏还看得见时写，一帧最多算一次）
-    var PARALLAX = 0.35
-    var bar = document.querySelector('.fx-progress')
-    var heroBg = document.querySelector('.hero-art .bg')
-    var ticking = false
-    function onScroll () {
-      if (ticking) return
-      ticking = true
-      requestAnimationFrame(function () {
-        ticking = false
-        var y = window.scrollY
-        var h = root.scrollHeight - window.innerHeight
-        if (bar) bar.style.setProperty('--fx-p', h > 0 ? Math.min(1, y / h).toFixed(4) : '0')
-        if (heroBg && y < window.innerHeight * 1.5) heroBg.style.setProperty('--fx-par', (y * PARALLAX).toFixed(1))
-      })
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    onScroll()
-
-    // 滚动进场：进视口加 .fx-in（只触发一次）；同一组卡片按顺序错开 0.09 秒
-    if (root.classList.contains('fx')) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('fx-in'); io.unobserve(e.target) } })
-      }, { rootMargin: '0px 0px -8% 0px' })
-      document.querySelectorAll('main section').forEach(function (s) { io.observe(s) })
-      var stagger = { step: 1, 'brand-tip': 1, dl: 1 }
-      document.querySelectorAll('section .kicker, section h2, section .lead, .shots-note, .feature, .gallery, .dl, .note, .step, .brand-tip, .faq details, .studio').forEach(function (el) {
-        el.classList.add('fx-rv')
-        var cls = el.className.split(' ').filter(function (c) { return stagger[c] })[0]
-        if (cls || el.tagName === 'DETAILS') {
-          var i = Array.prototype.indexOf.call(el.parentNode.children, el)
-          el.style.setProperty('--fx-d', ((i % 4) * 0.09).toFixed(2) + 's')
-        }
-        io.observe(el)
-      })
-
-      // 「拉满」渐显 / 截图揭开：等用户第一次真的操作（滚动、滚轮、触摸、按键）才启用，只藏当时在视口下方的元素，进视口就露出来。
-      // 没有用户操作就什么都不藏（无头截图、搜索抓取看到的都是完整页面）；已经看到的首屏内容不会闪一下消失。
-      var ARM_EVENTS = ['scroll', 'wheel', 'touchstart', 'keydown']
-      var armed = false
-      function arm () {
-        if (armed) return
-        armed = true
-        ARM_EVENTS.forEach(function (n) { window.removeEventListener(n, arm) })
-        var show = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('fx-hide'); show.unobserve(e.target) } })
-        }, { rootMargin: '0px 0px -6% 0px' })
-        var vh = window.innerHeight
-        document.querySelectorAll('.fx-rv, .shot').forEach(function (el) {
-          if (el.getBoundingClientRect().top > vh) { el.classList.add('fx-hide'); show.observe(el) }
-        })
-      }
-      ARM_EVENTS.forEach(function (n) { window.addEventListener(n, arm, { passive: true }) })
-    }
-
-    // 卡片光斑：跟着鼠标位置走（只写 CSS 变量，样式在 #fx）
-    var hover = !!(window.matchMedia && matchMedia('(hover: hover)').matches)
-    if (hover) {
-      document.addEventListener('pointermove', function (e) {
-        var c = e.target.closest && e.target.closest('.dl, .step, .brand-tip, details')
-        if (!c) return
-        var r = c.getBoundingClientRect()
-        c.style.setProperty('--mx', (e.clientX - r.left) + 'px')
-        c.style.setProperty('--my', (e.clientY - r.top) + 'px')
-      }, { passive: true })
-
-      // 截图 3D 倾斜：指针在图上的位置换成最多 TILT 度的转角（样式在 #fx 的 .shot:hover；离开就清掉）
-      var TILT = 6
-      document.addEventListener('pointermove', function (e) {
-        var s = e.target.closest && e.target.closest('.shot')
-        if (!s) return
-        var r = s.getBoundingClientRect()
-        s.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 2 * TILT).toFixed(2) + 'deg')
-        s.style.setProperty('--rx', ((0.5 - (e.clientY - r.top) / r.height) * 2 * TILT).toFixed(2) + 'deg')
-      }, { passive: true })
-      document.addEventListener('pointerout', function (e) {
-        var s = e.target.closest && e.target.closest('.shot')
-        if (s && !s.contains(e.relatedTarget)) { s.style.removeProperty('--rx'); s.style.removeProperty('--ry') }
-      }, { passive: true })
-    }
-
-    // 首屏：鼠标柔光 + 火星粒子
-    var art = document.querySelector('.hero-art')
-    var hero = document.querySelector('.hero')
-    if (!art || !hero) return
-    if (hover) {
-      hero.addEventListener('pointermove', function (e) {
-        var r = art.getBoundingClientRect()
-        art.style.setProperty('--hx', (e.clientX - r.left) + 'px')
-        art.style.setProperty('--hy', (e.clientY - r.top) + 'px')
-      }, { passive: true })
-    }
-    var cv = art.querySelector('.fx-sparks')
-    var ctx = cv && cv.getContext && cv.getContext('2d')
-    if (!ctx) return
-    var small = window.matchMedia('(max-width: 560px)').matches
-    var dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2)
-    var MAX = small ? 45 : 110 // 粒子上限：手机减半
-    var W = 0
-    var H = 0
-    var parts = []
-    var onScreen = true
-    var raf = 0
-    var last = 0
-
-    // 预先画好两种光点（暖金火星 / 青色灯光），每帧只贴图，不在循环里建渐变
-    function sprite (rgb) {
-      var c = document.createElement('canvas')
-      c.width = c.height = 32
-      var g = c.getContext('2d')
-      var gr = g.createRadialGradient(16, 16, 0, 16, 16, 16)
-      gr.addColorStop(0, 'rgba(255,255,255,1)')
-      gr.addColorStop(0.18, 'rgba(' + rgb + ',0.95)')
-      gr.addColorStop(0.5, 'rgba(' + rgb + ',0.25)')
-      gr.addColorStop(1, 'rgba(' + rgb + ',0)')
-      g.fillStyle = gr
-      g.fillRect(0, 0, 32, 32)
-      return c
-    }
-    var GOLD = sprite('255,196,96')
-    var TEAL = sprite('110,240,210')
-
-    function spawn (anywhere) {
-      return { x: Math.random() * W, y: anywhere ? Math.random() * H : H + 12, r: 0.7 + Math.random() * 2.3, vy: 14 + Math.random() * 36,
-        ph: Math.random() * 6.28, sp: 0.5 + Math.random() * 1.4, img: Math.random() < 0.85 ? GOLD : TEAL }
-    }
-    function size () {
-      W = art.clientWidth
-      H = art.clientHeight
-      cv.width = Math.round(W * dpr)
-      cv.height = Math.round(H * dpr)
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      var n = Math.round(Math.min(MAX, (W * H) / 9000))
-      while (parts.length < n) parts.push(spawn(true))
-      parts.length = n
-    }
-    function frame (t) {
-      raf = 0
-      var dt = Math.min(0.05, (t - (last || t)) / 1000)
-      last = t
-      ctx.clearRect(0, 0, W, H)
-      ctx.globalCompositeOperation = 'lighter'
-      for (var i = 0; i < parts.length; i++) {
-        var p = parts[i]
-        p.y -= p.vy * dt
-        p.ph += p.sp * dt
-        p.x += Math.sin(p.ph) * 16 * dt
-        if (p.y < -12) { p = parts[i] = spawn(false) }
-        var flicker = 0.55 + 0.45 * Math.sin(t / 240 + p.ph * 3)
-        var fade = Math.min(1, p.y / (H * 0.55)) // 越往上越淡，飘到夜空里消失
-        ctx.globalAlpha = Math.max(0, flicker * fade)
-        var s = p.r * 8
-        ctx.drawImage(p.img, p.x - s / 2, p.y - s / 2, s, s)
-      }
-      ctx.globalAlpha = 1
-      loop()
-    }
-    // 只在首屏看得见、页面在前台时画
-    function loop () { if (!raf && onScreen && !document.hidden) raf = requestAnimationFrame(frame) }
-    function stop () { if (raf) { cancelAnimationFrame(raf); raf = 0 } last = 0 }
-    new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen) loop(); else stop() }).observe(art)
-    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else loop() })
-    var rt = 0
-    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 150) })
-    size()
-    loop()
-  })()
-</script>
+<script src="cards.js"></script>
+<script src="season.js"></script>
 </body>
 </html>
